@@ -15,7 +15,7 @@ Marketing site for [Berly](https://berly.app), desktop AI compliance documentati
 ## Product positioning
 Berly is a desktop tool for AI compliance documentation across:
 - EU AI Act
-- Colorado SB 24-205
+- Colorado ADMT / SB 26-189
 - Illinois AIVIA + HB 3773
 - NYC Local Law 144
 - CPRA ADMT
@@ -23,9 +23,10 @@ Berly is a desktop tool for AI compliance documentation across:
 Key public-facing features currently highlighted on the site:
 - field-level regulatory guidance
 - AI-assisted drafting with human approval
-- evidence attachment and review workflow
+- Evidence Readiness, Record Readiness, and Reviewer Decisions
+- evidence attachment and external evidence reference workflow
 - audit trail / change history
-- structured PDF exports for review
+- PDF/DOCX/TXT AI System Review Package exports
 - free classifier
 - free deadlines/reference guide
 - demo video
