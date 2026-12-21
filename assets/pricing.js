@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var LAUNCH_LINK = ''; // Stripe payment link for $349 (launch price)
+  var LAUNCH_LINK = 'https://buy.stripe.com/7sYbJ1gr1fCcaO16H4eZ202'; // Stripe payment link for $349 (launch price)
   var REGULAR_LINK = ''; // Stripe payment link for $449
   var LAUNCH_ENDS_UTC = Date.parse('2027-02-01T08:00:00Z'); // midnight Pacific, start of Feb 1
 
