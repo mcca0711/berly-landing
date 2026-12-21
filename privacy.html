@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/assets/attribution.js" defer></script>
+  <script src="/assets/pricing.js" defer></script>
+  <title>Berly Privacy Notice: Free Screener</title>
+  <link rel="canonical" href="https://berly.app/privacy">
+  <meta name="description" content="What Berly collects, stores and shares when you use the free AI governance screener and ask for your results by email.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://berly.app/privacy">
+  <meta property="og:title" content="Berly Privacy Notice: Free Screener">
+  <meta property="og:description" content="What Berly collects, stores and shares when you use the free screener.">
+  <meta property="og:image" content="https://berly.app/assets/og-image.png">
+  <meta property="og:site_name" content="Berly">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Berly Privacy Notice: Free Screener">
+  <meta name="twitter:description" content="What Berly collects, stores and shares when you use the free screener.">
+  <meta name="twitter:image" content="https://berly.app/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/icon.ico">
+  <link rel="stylesheet" href="assets/motion.css">
+  <script src="assets/motion.js" defer></script>
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn--primary {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+    .btn--primary:hover { background: #2563eb; }
+    .btn--primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+    }
+    .navbar__inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .navbar__logo {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .navbar__mascot {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 22px;
+      flex: 1;
+    }
+    .navbar__link {
+      color: rgba(255,255,255,0.68);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .navbar__link:hover { color: #ffffff; }
+    .navbar .btn { flex-shrink: 0; padding: 10px 18px; font-size: 0.92rem; }
+    .feedback {
+      flex: 1;
+      padding: 76px 24px 88px;
+    }
+    .feedback__inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .feedback__eyebrow {
+      color: #3b82f6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .feedback__title {
+      color: #0f172a;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+    .feedback__intro {
+      color: #475569;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 30px;
+    }
+    .feedback-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      color: #0f172a;
+      font: inherit;
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+      outline: none;
+    }
+    .form-help {
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .turnstile-wrap {
+      margin-top: 22px;
+    }
+    .form-status {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .form-status--success { color: #15803d; }
+    .form-status--error { color: #b91c1c; }
+    .verification-refresh {
+      display: none;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #334155;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .verification-refresh:hover {
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+    .verification-refresh.is-visible {
+      display: inline-block;
+    }
+    .footer {
+      background: #0f172a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 24px;
+    }
+    .footer__inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer__logo {
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .footer__right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__email {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+    .footer__email:hover { color: #ffffff; }
+    .footer__disclaimer {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.75rem;
+    }
+    @media (max-width: 768px) {
+      .navbar__inner {
+        padding: 12px 16px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .navbar__links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .navbar__link { white-space: nowrap; font-size: 0.85rem; }
+      .navbar .btn { padding: 9px 14px; font-size: 0.86rem; }
+      .feedback { padding: 52px 18px 64px; }
+      .feedback-card { padding: 22px; }
+      .footer__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer__right {
+        gap: 8px;
+        justify-content: center;
+      }
+    }
+      .prose h2 { font-size: 1.25rem; margin: 28px 0 8px; color: #0f172a; }
+    .prose p, .prose li { line-height: 1.7; color: #334155; margin-bottom: 10px; }
+    .prose ul { padding-left: 22px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo">
+        <img src="assets/mascot.png" alt="Berly" class="navbar__mascot">
+        Berly
+      </a>
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a href="/ai-compliance-documentation" class="navbar__link">AI System Records</a>
+        <a href="/about" class="navbar__link">About</a>
+        <a href="/classifier" class="navbar__link">Free Classifier</a>
+        <a href="/deadlines" class="navbar__link">Deadlines</a>
+        <a href="/crosswalk" class="navbar__link">Crosswalk</a>
+      </nav>
+      <a href="/#pricing" data-buy-link class="btn btn--primary navbar__cta" target="_blank" rel="noopener">Get Berly for Windows</a>
+    </div>
+  </header>
+
+  <main class="feedback">
+    <div class="feedback__inner prose">
+      <p class="feedback__eyebrow">Privacy</p>
+      <h1 class="feedback__title">Privacy notice: free screener</h1>
+      <p class="feedback__intro">This notice covers the free screener on berly.app/classifier, and the optional "Get your results by email" step. It is a plain description of what the screener does today. It is not legal advice. Last updated 15 December 2026.</p>
+
+      <h2>Who is responsible</h2>
+      <p>Berly runs the screener. Contact: <a href="mailto:support@berly.app">support@berly.app</a>.</p>
+
+      <h2>Using the screener without an email</h2>
+      <p>You can answer the questions and see your results without giving an email. Your answers are used in your browser to show the result. They are sent to Berly only if you ask for the results by email.</p>
+
+      <h2>If you ask for your results by email</h2>
+      <p>When you press "Send My Results", your browser sends this to Berly's server (hosted on Cloudflare):</p>
+      <ul>
+        <li>your email address;</li>
+        <li>your screening answers, used to build the results email;</li>
+        <li>the address of the page you were on, the page that referred you, and marketing attribution details your browser saved on your device (first and last landing page, referrer, UTM tags). The server does not keep these;</li>
+        <li>whether you ticked the box asking for Berly updates;</li>
+        <li>a Cloudflare Turnstile token, used to check that you are not a bot.</li>
+      </ul>
+      <p>Berly then sends you one email with your results through Resend, an email delivery service, from hello@berly.app. The email has an unsubscribe link.</p>
+
+      <h2>If you do not tick the box</h2>
+      <p>Berly does not store your email address or your answers. They are used to send the one results email and are not kept in Berly's list. The email delivery service may keep a record of the sent email under its own terms.</p>
+
+      <h2>If you tick the box for Berly updates</h2>
+      <p>Berly stores only your email address, the fact that you agreed, and the time you agreed. We keep your address in a list so that we can send you occasional Berly updates. We keep it until you unsubscribe. Your screening answers are not stored. You can unsubscribe at any time with the link in any email from this list. That removes your address from the list. You can also email <a href="mailto:support@berly.app">support@berly.app</a>.</p>
+
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To send you the results you asked for.</li>
+        <li>If you ticked the box: to send you occasional Berly updates, which is the basis on which we keep your address (your consent, which you can withdraw at any time).</li>
+        <li>To limit abuse of the form (bot check and daily limits). For this the server also uses your IP address, see below.</li>
+      </ul>
+      <p>We do not sell your email or your answers.</p>
+
+      <h2>IP address and limits</h2>
+      <p>The screener page loads Cloudflare Turnstile to check that you are not a bot, so Cloudflare receives your IP address and browser details when the page loads and when you send results. Berly's server also turns your IP address and your email into salted hashes (not readable values) and keeps daily counters of them to stop repeated sends. Cloudflare may also keep ordinary technical logs of requests to the server, such as your IP address.</p>
+
+      <h2>On your device</h2>
+      <p>Berly's pages save two items in your browser's local storage (berly:firstTouchAttribution and berly:lastTouchAttribution) to remember which page and source brought you to the site. They are not cookies and stay on your device until you clear your browser data. They are sent to Berly only if you ask for results by email or send the feedback form.</p>
+    <p>The site also uses Cloudflare Web Analytics, a small script that measures page views and page speed. Cloudflare says it does not use cookies or local storage and does not fingerprint visitors to show these statistics.</p>
+    <p>Pages load their font from Google Fonts, so Google receives your IP address and browser details when a page loads.</p>
+    <p>The home page also embeds a YouTube demo video and a Product Hunt badge image. YouTube and Product Hunt receive your IP address and browser details when that page loads, and YouTube may set cookies. See their own privacy policies.</p>
+
+      <h2>Who processes it for us</h2>
+      <ul>
+        <li>Cloudflare: hosts the site and the server, stores the record, runs the Turnstile check.</li>
+        <li>Resend: delivers the results email.</li>
+      </ul>
+      <p>These providers may process data outside your country, including in the United States.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Without the tick box, nothing is kept in Berly's list. With it, your address is kept until you unsubscribe or ask us to delete it. The daily hashed counters are not deleted automatically, and they do not contain your readable email or IP address.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>Email <a href="mailto:support@berly.app">support@berly.app</a> from the address you used to ask us to delete your record, send you a copy of it, correct it, or stop any contact (you can also use the unsubscribe link). If you are in the EU or UK you also have the rights set out in the GDPR, including access, correction, erasure, restriction, objection, and the right to complain to your data protection authority. Residents of some US states have similar rights under state privacy laws. Berly does not use your answers for automated decisions about you.</p>
+
+      <p style="margin-top:24px;font-size:0.9rem;color:#64748b;">This notice covers the free screener only. Purchases, licences and the feedback form are not covered here.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Berly</div>
+      <div class="footer__right">
+        <a href="/ai-compliance-documentation" class="footer__email">AI System Records</a>
+        <a href="/about" class="footer__email">About</a>
+        <a href="/classifier" class="footer__email">Free Classifier</a>
+        <a href="/deadlines" class="footer__email">Deadlines</a>
+        <a href="/crosswalk" class="footer__email">Crosswalk</a>
+        <a href="/feedback" class="footer__email">Feedback</a>
+        <a href="/privacy" class="footer__email">Privacy</a>
+        <a href="mailto:support@berly.app" class="footer__email">support@berly.app</a>
+        <span class="footer__disclaimer">Berly is a documentation helper, not a law firm or an official source. It does not give legal advice or guarantee compliance. Confirm requirements against the official law and with a qualified lawyer.</span>
+      </div>
+    </div>
+  </footer>
+
+  </body>
+</html>

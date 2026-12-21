@@ -6,24 +6,28 @@ Marketing site for [Berly](https://berly.app), desktop AI compliance documentati
 - Production: https://berly.app
 
 ## Pages
-- `index.html` — main landing page
-- `classifier.html` — free multi-framework AI compliance classifier
-- `deadlines.html` — free deadlines and documentation-reference page
-- `feedback.html` — lightweight visitor feedback form
-- `assets/` — icons, images, OG image, PDF assets, and other static files
+- `index.html`: main landing page
+- `about.html`: about Berly
+- `ai-compliance-documentation.html`: AI system records overview
+- `classifier.html`: free multi-framework AI compliance classifier
+- `deadlines.html`: free deadlines and documentation-reference page
+- `crosswalk.html`: documentation crosswalk across frameworks
+- `feedback.html`: lightweight visitor feedback form
+- `privacy.html`: privacy notice for the free screener
+- `assets/`: icons, images, OG image, PDF assets, and other static files
 
 ## Product positioning
 Berly is a desktop tool for AI compliance documentation across:
 - EU AI Act
-- Colorado ADMT / SB 26-189
+- Colorado SB 26-189
 - Illinois AIVIA + HB 3773
 - NYC Local Law 144
-- CPRA ADMT
+- California CCPA ADMT regulations
 
 Key public-facing features currently highlighted on the site:
-- field-level regulatory guidance
+- field-level record guidance with legal citations
 - AI-assisted drafting with human approval
-- Evidence Readiness, Record Readiness, and Reviewer Decisions
+- Evidence Readiness, fields-completed tracking, and Reviewer Decisions
 - evidence attachment and external evidence reference workflow
 - audit trail / change history
 - PDF/DOCX/TXT AI System Review Package exports
@@ -45,9 +49,13 @@ Use a local web server or a Cloudflare Pages preview instead.
 
 Root-relative routes include:
 - `/`
+- `/about`
+- `/ai-compliance-documentation`
 - `/classifier`
 - `/deadlines`
+- `/crosswalk`
 - `/feedback`
+- `/privacy`
 
 do **not** test by opening the HTML files directly from disk with `file:///...`.
 

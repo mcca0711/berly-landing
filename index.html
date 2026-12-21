@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="/assets/attribution.js" defer></script>
+  <script src="/assets/pricing.js" defer></script>
   <title>AI System Records and Evidence Workspace | Berly</title>
   <link rel="canonical" href="https://berly.app/">
 
@@ -1174,7 +1175,7 @@
         <a href="/deadlines" class="navbar__link">Deadlines</a>
         <a href="/crosswalk" class="navbar__link">Crosswalk</a>
       </nav>
-      <a href="https://buy.stripe.com/28E6oHfmXahS6xL0iGeZ201" class="btn btn--primary navbar__cta" target="_blank" rel="noopener">Get Berly for Windows</a>
+      <a href="/#pricing" data-buy-link class="btn btn--primary navbar__cta" target="_blank" rel="noopener">Get Berly for Windows</a>
     </div>
   </header>
 
@@ -1198,7 +1199,7 @@
               <div class="pp-label">EU AI Act Classification</div>
               <div class="pp-result pp-result--high">
                 <span class="pp-badge">HIGH RISK</span>
-                <span class="pp-category">Annex III · Employment (Category 4)</span>
+                <span class="pp-category">Annex III, point 4 (Employment)</span>
               </div>
               <div class="pp-frameworks">
                 <span class="pp-fw pp-fw--eu">EU AI Act</span>
@@ -1228,7 +1229,7 @@
               <div class="pp-label">Evidence Verification</div>
               <div class="pp-evidence-list">
                 <div class="pp-evidence-item pp-evidence--supported">
-                  <span class="pp-evidence-status">✓ Supported</span>
+                  <span class="pp-evidence-status">✓ Verified</span>
                   <span class="pp-evidence-claim">Misuse Scenarios</span>
                   <span class="pp-evidence-file">bias_audit_Q4_2025.pdf</span>
                 </div>
@@ -1238,13 +1239,13 @@
                   <span class="pp-evidence-file">company_registration.pdf</span>
                 </div>
                 <div class="pp-evidence-item pp-evidence--pending" id="pp-evidence-pending">
-                  <span class="pp-evidence-status">- Pending</span>
+                  <span class="pp-evidence-status">No Evidence</span>
                   <span class="pp-evidence-claim">Risk Management</span>
                   <span class="pp-evidence-file">Attach evidence...</span>
                 </div>
               </div>
               <div class="pp-score">
-                <span class="pp-score-label">Verification Score</span>
+                <span class="pp-score-label">Evidence Readiness</span>
                 <div class="pp-score-bar"><div class="pp-score-fill" id="pp-score-fill"></div></div>
                 <span class="pp-score-pct" id="pp-score-pct">0%</span>
               </div>
@@ -1255,8 +1256,8 @@
               <div class="pp-label">Exporting Review Package</div>
               <div class="pp-export">
                 <div class="pp-export-icon">📄</div>
-                <div class="pp-export-name">RecruitBot_AI_System_Review_Package.pdf</div>
-                <div class="pp-export-meta">37 sections · 5 frameworks · PDF/DOCX/TXT options</div>
+                <div class="pp-export-name">recruitbot-ai.pdf</div>
+                <div class="pp-export-meta">Selected frameworks · PDF/DOCX/TXT options</div>
                 <div class="pp-export-bar"><div class="pp-export-fill" id="pp-export-fill"></div></div>
                 <div class="pp-export-done" id="pp-export-done" style="display:none">
                   ✓ Ready for human review
@@ -1276,6 +1277,7 @@
       <div class="hero__buttons">
         <a href="/classifier" class="btn btn--primary">Try Free Classifier</a>
       </div>
+      <p style="margin-top:12px;font-size:0.92rem;"><a href="/assets/berly-sample-review-package-fictional.pdf" style="color:#2563eb;text-decoration:underline;text-underline-offset:3px;">See a sample review package (PDF). Fictional example, not legal advice.</a></p>
       <p style="margin-top:18px;color:#475569;font-size:0.95rem;">Available now for Windows 10/11 (64-bit). No Mac version is currently available.</p>
       <p style="margin-top:8px;font-size:0.92rem;"><a href="/feedback.html?topic=mac-interest" style="color:#2563eb;text-decoration:underline;text-underline-offset:3px;">Need Berly for Mac? Register your interest.</a></p>
       <div class="ph-badge" aria-label="Berly on Product Hunt">
@@ -1285,9 +1287,9 @@
       </div>
       <div class="social-proof" aria-label="Berly documentation coverage">
         <div class="social-proof__inner">
-          <span class="social-proof__stat">37 Documentation Sections</span>
+          <span class="social-proof__stat">Guided sections for each framework</span>
           <span class="social-proof__stat">5 Governance Frameworks</span>
-          <span class="social-proof__stat">EU AI Act milestones: Aug 2026-2028</span>
+          <span class="social-proof__stat">EU AI Act: obligations phase in from Feb 2025 to Aug 2028 (some to 2030)</span>
         </div>
       </div>
     </div>
@@ -1299,10 +1301,10 @@
       <p class="frameworks__intro">Selected frameworks help structure the record. The core job is keeping the AI system proof organized.</p>
       <div class="frameworks__pills">
         <span class="frameworks__pill">EU AI Act</span>
-        <span class="frameworks__pill">Colorado ADMT Act / SB 26-189</span>
+        <span class="frameworks__pill">Colorado SB 26-189</span>
         <span class="frameworks__pill">Illinois AIVIA + HB 3773</span>
         <span class="frameworks__pill">NYC Local Law 144</span>
-        <span class="frameworks__pill">CPRA ADMT</span>
+        <span class="frameworks__pill">California CCPA ADMT regulations</span>
       </div>
     </div>
   </section>
@@ -1318,7 +1320,7 @@
       <div class="ps__block">
         <div class="ps__label ps__label--solution">The Solution</div>
         <h2 class="ps__heading">A local workspace for AI system records</h2>
-        <p class="ps__text">Berly gives users local workspaces for each AI system record, including system records, evidence, external evidence locations, Reviewer Decisions, Record Readiness, Evidence Readiness, change history, and exportable AI System Review Packages. Optional AI assist can help draft or verify parts of the record, but users stay in control of what is saved.</p>
+        <p class="ps__text">Berly gives users local workspaces for each AI system record, including system records, evidence, external evidence locations, Reviewer Decisions, fields-completed tracking, Evidence Readiness, change history, and exportable AI System Review Packages. Optional AI assist can suggest drafts and check attached evidence. Your record fields change only when you click Accept or Edit &amp; Accept; suggestions you do not accept are kept with the record on this computer until that section is analyzed again. You can override any AI check with a Reviewer Decision.</p>
       </div>
     </div>
   </section>
@@ -1364,7 +1366,7 @@
           <div class="features__icon">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
-          <h3 class="features__title">Record Readiness</h3>
+          <h3 class="features__title">Fields completed (not a compliance score)</h3>
           <p class="features__desc">Each record field includes plain-English guidance and readiness cues so users understand what information they are being asked to provide, what is complete, and what still needs review.</p>
         </div>
 
@@ -1373,7 +1375,7 @@
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </div>
           <h3 class="features__title">AI-Assisted Drafting</h3>
-          <p class="features__desc">Use AI-assisted drafting to generate field-level suggestions from your project context. Every suggestion requires human approval before it is saved.</p>
+          <p class="features__desc">Use AI-assisted drafting to generate field-level suggestions from your project context. No suggestion is added to your record fields until you accept it or edit and accept it.</p>
         </div>
 
         <div class="features__card">
@@ -1381,7 +1383,7 @@
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
           </div>
           <h3 class="features__title">Multi-Framework Structure</h3>
-          <p class="features__desc">Use selected frameworks as one layer inside the broader record workflow, including EU AI Act Article 50 transparency records, Colorado ADMT / SB 26-189 covered ADMT workflows, Illinois AI employment laws, NYC Local Law 144, and CPRA ADMT, with mapping support to NIST AI RMF and ISO/IEC 42001.</p>
+          <p class="features__desc">Use selected frameworks as one layer inside the broader record workflow, including EU AI Act high-risk (Annex IV) documentation and Article 50 transparency records, Colorado SB 26-189 covered ADMT workflows, Illinois AI employment laws, NYC Local Law 144, and California CCPA ADMT regulations, with mapping support to NIST AI RMF and ISO/IEC 42001.</p>
         </div>
 
       </div>
@@ -1402,6 +1404,7 @@
           style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
         </iframe>
       </div>
+      <p style="margin-top:16px;font-size:0.875rem;line-height:1.6;color:rgba(255,255,255,0.7);">Recorded April 2026 on an earlier version of Berly. For current dates, see the <a href="/deadlines" style="color:rgba(255,255,255,0.9);text-decoration:underline;text-underline-offset:2px;">Deadlines page</a>.</p>
     </div>
   </section>
 
@@ -1409,7 +1412,7 @@
   <section class="classifier-cta">
     <div class="classifier-cta__inner">
       <h2 class="classifier-cta__heading">Not sure where to start?</h2>
-      <p class="classifier-cta__text">Answer a few questions for a high-level, informational screen of selected AI governance frameworks that may help structure an AI system record. No email required.</p>
+      <p class="classifier-cta__text">Answer a few questions to see which of the supported AI governance frameworks deserve a closer look for your system. No email required.</p>
       <a href="/classifier" class="btn btn--white">Run Free Classifier</a>
       <p style="margin-top:16px;font-size:0.875rem;"><a href="/deadlines" style="color:rgba(255,255,255,0.7);text-decoration:underline;text-underline-offset:2px;transition:color 0.2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">View the documentation reference and deadlines for selected frameworks →</a></p>
       <p style="margin-top:10px;font-size:0.875rem;"><a href="/crosswalk" style="color:rgba(255,255,255,0.7);text-decoration:underline;text-underline-offset:2px;transition:color 0.2s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">View the AI Documentation Crosswalk &rarr;</a></p>
@@ -1419,31 +1422,32 @@
   <!-- ── Pricing ───────────────────────────────────────── -->
   <section class="pricing" id="pricing">
     <div class="pricing__inner">
-      <h2 class="pricing__heading">Founding Berly Pilot</h2>
+      <h2 class="pricing__heading">Berly Pro</h2>
       <p class="pricing__sub">Berly Pro for Windows, written setup help, and a 14-day review period.</p>
       <div class="pricing__card">
-        <div class="pricing__badge">Founding Price - Limited Time</div>
-        <div class="pricing__price">$499</div>
-        <div class="pricing__regular">Standard price: $699</div>
+        <div class="pricing__badge">One license, one computer</div>
+        <div class="pricing__price" data-price-now>$349</div>
+        <div class="pricing__regular" data-price-terms>Launch price until January 31, 2027 (US Pacific time). $449 from February 1, 2027.</div>
         <ul class="pricing__list">
-          <li>EU AI Act, Colorado Automated Decision-Making Technology Act / SB 26-189, Illinois AIVIA + HB 3773, NYC Local Law 144, CPRA ADMT</li>
-          <li>AI system records, Evidence Readiness, Record Readiness, and Reviewer Decisions</li>
+          <li>EU AI Act, Colorado SB 26-189, Illinois AIVIA + HB 3773, NYC Local Law 144, California CCPA ADMT regulations</li>
+          <li>AI system records, Evidence Readiness, fields-completed tracking, and Reviewer Decisions</li>
           <li>AI-assisted drafting with human-in-the-loop approval</li>
           <li>User-configured Anthropic/OpenAI AI features for supported drafting and evidence workflows</li>
-          <li>Field-level record guidance with statute citations</li>
-          <li>Selected framework mapping to NIST AI RMF and ISO 42001</li>
-          <li>PDF/DOCX/TXT AI System Review Packages with audit/change history</li>
+          <li>Field-level record guidance with legal citations, checked against official texts (last on December 14, 2026)</li>
+          <li>Selected framework mapping to NIST AI RMF and ISO/IEC 42001</li>
+          <li>PDF/DOCX/TXT AI System Review Packages with an audit trail summary (changes per section, contributors, first and last activity)</li>
           <li>Written setup help by email</li>
           <li>Unlimited AI systems</li>
-          <li>Local-first desktop app - sensitive client or internal governance records do not need to be uploaded into another SaaS platform.</li>
+          <li>Local-first desktop app - sensitive client or internal governance records do not need to be uploaded into another SaaS platform. Optional AI features send the record text they need, and for evidence checks the text, file names and descriptions of the evidence files you attach, to the Anthropic or OpenAI account you configure.</li>
+          <li>Internet needed to activate; the app must confirm its license online at least once every 30 days or it will not open</li>
           <li>Windows 10/11 (64-bit)</li>
         </ul>
         <div class="pricing__review">
           <div class="pricing__review-title">14-day review period</div>
-          <p class="pricing__review-text">Try Berly with a real AI system record. If it does not help make the documentation workflow clearer, email support@berly.app within 14 days for a refund. On refund, the license is deactivated.</p>
+          <p class="pricing__review-text">Try Berly with a real AI system record. If it does not make your documentation work clearer, email support@berly.app within 14 days for a refund. A refunded license is cancelled, and the app stops opening after its next online license check. One license covers one computer; to move it, deactivate it in the app first. A license can be moved up to 3 times; after that, email support@berly.app.</p>
         </div>
-        <a href="https://buy.stripe.com/28E6oHfmXahS6xL0iGeZ201" class="btn btn--primary pricing__btn" target="_blank" rel="noopener">Get Berly Pro</a>
-        <p class="pricing__note">One-time payment · Instant license delivery · Download immediately</p>
+        <a href="/#pricing" data-buy-link class="btn btn--primary pricing__btn" target="_blank" rel="noopener">Get Berly Pro</a>
+        <p class="pricing__note">One-time payment · License and download link sent by email after payment</p>
         <p class="pricing__note">Berly is a Windows desktop app. Review the system requirement before checkout.</p>
       </div>
     </div>
@@ -1453,7 +1457,7 @@
   <section class="workflow">
     <div class="workflow__inner">
       <h2 class="workflow__heading">Example workflow: building proof for an AI-supported hiring system</h2>
-      <p class="workflow__intro">A hiring workflow is one example of where AI system proof can become difficult to organize. Berly helps structure the system information, evidence, review notes, and exportable records in one workspace.</p>
+      <p class="workflow__intro">A hiring workflow is one example of where AI system records can become difficult to organize. Berly helps structure the system information, evidence, review notes, and exportable records in one workspace.</p>
 
       <div class="workflow__grid">
         <div class="workflow__step">
@@ -1477,7 +1481,7 @@
         <div class="workflow__step">
           <div class="workflow__number">4</div>
           <h3 class="workflow__title">Use AI-assisted drafting</h3>
-          <p class="workflow__text">Generate draft suggestions from project context, then approve, edit, or reject each suggestion before anything is saved.</p>
+          <p class="workflow__text">Generate draft suggestions from project context, then accept, edit and accept, or ignore each one. Nothing is added to your record fields until you accept it.</p>
         </div>
 
         <div class="workflow__step">
@@ -1489,11 +1493,11 @@
         <div class="workflow__step">
           <div class="workflow__number">6</div>
           <h3 class="workflow__title">Export the review package</h3>
-          <p class="workflow__text">Export a structured PDF, DOCX, or TXT AI System Review Package with supporting evidence, Reviewer Decisions, review notes, and change history when a customer, legal, privacy, procurement, auditor, or regulator asks.</p>
+          <p class="workflow__text">Export a structured PDF, DOCX, or TXT AI System Review Package with an evidence summary (file names, locations and readiness status), Reviewer Decisions, review notes, and an audit trail summary when a customer, legal, privacy, procurement, auditor, or regulator asks.</p>
         </div>
       </div>
 
-      <p class="workflow__note">This is an illustrative workflow, not legal advice or a compliance determination.</p>
+      <p class="workflow__note">An illustrative example of one workflow.</p>
     </div>
   </section>
 
@@ -1505,7 +1509,7 @@
 
         <details class="faq__item">
           <summary class="faq__question">Is this a subscription?</summary>
-          <p class="faq__answer">No. Berly is a one-time purchase. Pay once, own the software. No monthly fees, no renewals, no recurring charges.</p>
+          <p class="faq__answer">No. Berly is a one-time purchase: you pay once for a license to use Berly on one computer. No monthly fees, no renewals, no recurring charges. The app needs internet to activate and must confirm its license online at least once every 30 days.</p>
         </details>
 
         <details class="faq__item">
@@ -1515,17 +1519,17 @@
 
         <details class="faq__item">
           <summary class="faq__question">Does Berly provide legal advice or complete risk assessments?</summary>
-          <p class="faq__answer">Berly organizes AI system records, evidence, review notes, and documentation packages. It does not provide legal advice, determine applicability, or certify compliance.</p>
+          <p class="faq__answer">No. Berly is a documentation tool. It organizes your AI system records, evidence, and review notes into a package your legal and compliance reviewers can work from. It does not give legal advice, decide which laws apply, or certify compliance.</p>
         </details>
 
         <details class="faq__item">
           <summary class="faq__question">What frameworks are included?</summary>
-          <p class="faq__answer">Berly Pro includes selected framework support for the EU AI Act (Regulation 2024/1689), Colorado Automated Decision-Making Technology Act / SB 26-189, Illinois AIVIA and HB 3773, NYC Local Law 144, and California CPRA ADMT. Colorado SB 26-189 repealed and re-enacted Colorado's prior AI provisions; rules are pending. Frameworks help structure the record, but the core job is keeping AI system proof organized. Fields are cross-referenced to NIST AI RMF and ISO/IEC 42001.</p>
+          <p class="faq__answer">Berly Pro includes selected framework support for the EU AI Act (Regulation 2024/1689, as amended by Regulation 2026/1744), Colorado SB 26-189 (C.R.S. 6-1-1701 to 6-1-1709), Illinois AIVIA and HB 3773, NYC Local Law 144, and the California CCPA ADMT regulations. Colorado SB 26-189 repealed and re-enacted Colorado's prior AI provisions and applies from January 1, 2027. The Colorado Department of Law adopted implementing rules (4 CCR 904-6) on November 19, 2026. The final rules were filed with the Secretary of State on December 9, 2026. The Attorney General's cover letter says they take effect on January 14, 2027, and that the office will not take enforcement action under the act for the first three months after that date. Frameworks help structure the record, but the core job is keeping AI system records and evidence organized. Selected fields are cross-referenced to NIST AI RMF and ISO/IEC 42001, which are voluntary frameworks, not laws.</p>
         </details>
 
         <details class="faq__item">
           <summary class="faq__question">Does my client data stay private?</summary>
-          <p class="faq__answer">Berly is local-first so sensitive client or internal governance records do not need to be uploaded into another SaaS platform. There is no Berly cloud workspace or user account. When optional AI-assisted features are used, those requests are sent to the supported AI provider connected by the user.</p>
+          <p class="faq__answer">Berly is local-first so sensitive client or internal governance records do not need to be uploaded into another SaaS platform. There is no Berly cloud workspace or user account. Berly needs internet to activate, and it must confirm its license online at least once every 30 days or it will not open. Activation sends your license ID, a machine ID (a one-way code made from basic computer details), the operating system type and an app version field to Berly's license server; later license checks send the license ID, machine ID and app version field. Your records are not sent. When optional AI-assisted features are used, those requests, including the record text they need and, for evidence checks, the text, file names and descriptions of attached evidence files, are sent to the supported AI provider (Anthropic or OpenAI) connected by the user.</p>
         </details>
 
         <details class="faq__item">
@@ -1535,7 +1539,7 @@
 
         <details class="faq__item">
           <summary class="faq__question">How is this different from a Word template?</summary>
-          <p class="faq__answer">A Word template gives you blank fields. Berly provides structured record fields, plain-English guidance, AI-assisted drafting with human approval, evidence attachment and external evidence reference support, Reviewer Decisions, selected framework organization, and PDF/DOCX/TXT AI System Review Package export with audit trail. You provide the facts and professional judgment. Berly helps organize the review package.</p>
+          <p class="faq__answer">A Word template gives you blank fields. Berly provides structured record fields, plain-English guidance, AI-assisted drafting with human approval, evidence attachment and external evidence reference support, Reviewer Decisions, selected framework organization, and PDF/DOCX/TXT AI System Review Package export with an audit trail summary. You provide the facts and professional judgment. Berly helps organize the review package.</p>
         </details>
 
         <details class="faq__item">
@@ -1545,7 +1549,7 @@
 
         <details class="faq__item">
           <summary class="faq__question">What happens when new frameworks are added?</summary>
-          <p class="faq__answer">Regulations and guidance can change. Berly may receive maintenance updates for corrections or material changes to included content when identified. Newly added frameworks may be released as paid upgrades. Existing customers receive a discount on future versions.</p>
+          <p class="faq__answer">Law content in Berly shows the date it was last checked. Updates for corrections or material changes may be released, and newly added frameworks may be paid upgrades.</p>
         </details>
 
       </div>
@@ -1564,8 +1568,8 @@
   <section class="final-cta">
     <div class="final-cta__inner">
       <h2 class="final-cta__heading">Prepare clearer AI system proof.</h2>
-      <a href="https://buy.stripe.com/28E6oHfmXahS6xL0iGeZ201" class="btn btn--primary final-cta__btn" target="_blank" rel="noopener">Get Berly Pro</a>
-      <p class="final-cta__note">Desktop app · Local-first workflow · Not legal advice.</p>
+      <a href="/#pricing" data-buy-link class="btn btn--primary final-cta__btn" target="_blank" rel="noopener">Get Berly Pro</a>
+      <p class="final-cta__note">Desktop app · Local-first workflow · A documentation helper, not legal advice.</p>
     </div>
   </section>
 
@@ -1580,8 +1584,9 @@
         <a href="/deadlines" class="footer__email">Deadlines</a>
         <a href="/crosswalk" class="footer__email">Crosswalk</a>
         <a href="/feedback" class="footer__email">Feedback</a>
+        <a href="/privacy" class="footer__email">Privacy</a>
         <a href="mailto:support@berly.app" class="footer__email">support@berly.app</a>
-        <span class="footer__disclaimer">Not legal advice.</span>
+        <span class="footer__disclaimer">Berly is a documentation helper, not a law firm or an official source. It does not give legal advice or guarantee compliance. Confirm requirements against the official law and with a qualified lawyer.</span>
       </div>
     </div>
   </footer>
@@ -1634,8 +1639,8 @@
           if (fill) { fill.style.width = '0%'; }
           if (pct) { pct.textContent = '0%'; }
           window.setTimeout(function() {
-            if (fill) fill.style.width = '67%';
-            if (pct) pct.textContent = '67%';
+            if (fill) fill.style.width = '50%';
+            if (pct) pct.textContent = '50%';
           }, 400);
         }
 

@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="/assets/attribution.js" defer></script>
+  <script src="/assets/pricing.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
   <title>AI Governance Screener - Berly</title>
-  <meta name="description" content="Free AI governance and compliance screener for selected frameworks. Explore selected AI governance frameworks that may warrant professional review. Covers EU AI Act, Colorado, Illinois, NYC, and CPRA.">
+  <meta name="description" content="Free informational AI governance screener for selected frameworks. Explore which selected AI governance frameworks may warrant professional review. Covers the EU AI Act, Colorado SB 26-189, Illinois AI employment laws, NYC Local Law 144, and California CCPA ADMT regulations.">
   <meta property="og:url" content="https://berly.app/classifier">
   <link rel="canonical" href="https://berly.app/classifier">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -658,7 +660,7 @@
         <a href="/deadlines" class="navbar__link">Deadlines</a>
         <a href="/crosswalk" class="navbar__link">Crosswalk</a>
       </nav>
-      <a href="https://buy.stripe.com/28E6oHfmXahS6xL0iGeZ201" class="btn btn--primary" target="_blank" rel="noopener">Get Berly for Windows</a>
+      <a href="/#pricing" data-buy-link class="btn btn--primary" target="_blank" rel="noopener">Get Berly for Windows</a>
     </div>
   </header>
 
@@ -669,7 +671,7 @@
       <h1 class="intro__headline">AI Governance Screener</h1>
       <p class="intro__sub">Answer a few questions to screen selected AI governance frameworks that may be relevant for review. Takes 2 minutes. No email required to see your results.</p>
       <div class="intro__notice">
-        This is a free informational screening tool, not legal advice. Results are based on your answers and do not determine legal applicability or compliance. Berly helps organize AI system records, evidence, review notes, and exportable documentation packages before customer, legal, privacy, procurement, audit, or regulatory review.
+        A free first-pass screen based on your answers. It is not legal advice and does not decide whether a law applies. Berly helps organize AI system records, evidence, review notes, and exportable documentation packages before customer, legal, privacy, procurement, audit, or regulatory review.
       </div>
       <button class="btn btn--primary" id="startBtn" style="font-size:1.05rem;padding:14px 32px;">Start Screening</button>
     </div>
@@ -700,7 +702,7 @@
     <div class="results__header">
       <h1 class="results__headline">Your AI system review summary</h1>
       <p class="results__subheadline">Based on your answers, here are selected AI governance frameworks that may be relevant for further review.</p>
-      <p class="results__disclaimer">This free screener is informational only. It is not legal advice, does not determine legal applicability, and does not confirm compliance obligations. Consult qualified legal or compliance professionals before making decisions.</p>
+      <p class="results__disclaimer">This screener is a free first pass based on your answers. It is not legal advice and does not decide whether a law applies or whether you comply. Confirm with a qualified professional before making decisions.</p>
     </div>
     <div class="results__inner">
       <div id="docWarning"></div>
@@ -717,12 +719,17 @@
     <div class="email-section" id="emailSection">
       <div class="email-section__inner">
         <h2 class="email-section__heading">Get your results by email</h2>
-        <p class="email-section__sub">We'll send you a copy of this informational screening summary. No spam.</p>
+        <p class="email-section__sub">We'll send you one email with a summary of these informational screening results. Your answers are not stored. Your email address is added to our list only if you tick the box below. <a href="/privacy">Privacy notice</a>.</p>
         <div id="emailSuccess" class="email-success" role="status" aria-live="polite"></div>
         <div class="email-row" id="emailRow">
           <input type="email" class="email-input" id="emailInput" placeholder="your@email.com">
           <button class="btn btn--primary" id="emailSubmit">Send My Results</button>
         </div>
+        <label class="email-consent" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:0.875rem;line-height:1.5;color:#475569;text-align:left;">
+          <input type="checkbox" id="screenerConsent" style="margin-top:4px;">
+          <span>Yes, also email me occasional Berly updates. I agree that Berly keeps my email address for this, and I can unsubscribe at any time with the link in each email. See the <a href="/privacy">privacy notice</a>.</span>
+        </label>
+        <div id="screenerTurnstile" style="margin-top: 12px;"></div>
         <button class="email-skip" id="emailSkip">No thanks, I have what I need</button>
       </div>
     </div>
@@ -734,7 +741,7 @@
         <p class="cta-section__body">Your screening result is a starting point, not the documentation package. Berly Pro provides the Windows desktop workspace for recording the system, organizing evidence and review notes, tracking changes, and exporting a review-ready AI System Review Package in PDF, DOCX, or TXT.</p>
         <p class="cta-section__body">Classifier answers are not imported automatically; use the result as a guide when creating the system record.</p>
         <div class="cta-section__buttons">
-          <a href="https://buy.stripe.com/28E6oHfmXahS6xL0iGeZ201" class="btn btn--primary" target="_blank" rel="noopener">Get Berly Pro</a>
+          <a href="/#pricing" data-buy-link class="btn btn--primary" target="_blank" rel="noopener">Get Berly Pro</a>
           <a href="/" class="btn btn--outline">Back to berly.app</a>
         </div>
         <p class="cta-section__note">Berly Pro is available now for Windows 10/11 · One-time payment · No subscription</p>
@@ -755,8 +762,9 @@
           <a href="/deadlines" class="footer__email">Deadlines</a>
           <a href="/crosswalk" class="footer__email">Crosswalk</a>
           <a href="/feedback" class="footer__email">Feedback</a>
+          <a href="/privacy" class="footer__email">Privacy</a>
           <a href="mailto:support@berly.app" class="footer__email">support@berly.app</a>
-          <span class="footer__disclaimer">Not legal advice.</span>
+          <span class="footer__disclaimer">Berly is a documentation helper, not a law firm or an official source. It does not give legal advice or guarantee compliance. Confirm requirements against the official law and with a qualified lawyer.</span>
         </div>
       </div>
     </footer>
@@ -766,7 +774,12 @@
     // ── State ────────────────────────────────────────────
     const state = {
       euInScope: null,
+      euProhibitedSelections: [],
+      euProhibited: false,
+      euTransparencySelections: [],
+      euTransparency: false,
       cpraThreshold: null,
+      cpraResidents: null,
       coloradoInScope: null,
       nycInScope: null,
       domainSelections: [],
@@ -780,26 +793,58 @@
       illinoisInScope: null,
     };
 
+    const EU_EMOTION_BIOMETRIC_OPTION = 'Performs emotion recognition or biometric categorisation';
+    // Page-only note (the emailed results do not include the individual q1b and q7 answers).
+    const EU_BIOMETRIC_NOT_HIGH_RISK_NOTE = 'You selected emotion recognition or biometric categorisation but no Annex III high-risk area. Emotion recognition systems, and biometric categorisation by sensitive or protected attributes, are listed as high-risk uses in Annex III, point 1 (where their use is permitted by law, and subject to Article 6(3)). If your system is one of these, go back and select that area in the high-risk question: the high-risk documentation topics are not included in this result.';
+
+    const DOMAIN_EMPLOYMENT = 'Employment, hiring, promotion, termination, or compensation';
+    const DOMAIN_EDUCATION = 'Education admission, enrollment, credentials, discipline, or other education opportunities';
+    const DOMAIN_CREDIT = 'Credit, lending, or financial services eligibility';
+    const DOMAIN_HOUSING = 'Housing eligibility or rental or purchase decisions';
+    const DOMAIN_HEALTHCARE = 'Healthcare services (diagnosis, prevention, treatment, or care)';
+    const DOMAIN_INSURANCE = 'Insurance coverage, underwriting, pricing, claims, or eligibility';
+    const DOMAIN_GOVERNMENT = 'Essential government services or public benefits';
+
+    // 11 CCR 7001 "significant decision": financial or lending services, housing,
+    // education enrollment or opportunities, employment or independent contracting
+    // opportunities or compensation, healthcare services.
     const CPRA_RELEVANT_DOMAINS = [
-      'Employment, hiring, promotion, termination, or compensation',
-      'Education enrollment or academic assessment',
-      'Credit, lending, or financial services eligibility',
-      'Housing eligibility or rental or purchase decisions',
-      'Healthcare services or medical decisions',
+      DOMAIN_EMPLOYMENT,
+      DOMAIN_EDUCATION,
+      DOMAIN_CREDIT,
+      DOMAIN_HOUSING,
+      DOMAIN_HEALTHCARE,
     ];
 
+    // C.R.S. 6-1-1701(6) covered domains.
     const COLORADO_COVERED_DOMAINS = [
-      'Employment, hiring, promotion, termination, or compensation',
-      'Education enrollment or academic assessment',
-      'Credit, lending, or financial services eligibility',
-      'Housing eligibility or rental or purchase decisions',
-      'Healthcare services or medical decisions',
-      'Insurance coverage, underwriting, pricing, or eligibility',
-      'Essential government services or public benefits',
+      DOMAIN_EMPLOYMENT,
+      DOMAIN_EDUCATION,
+      DOMAIN_CREDIT,
+      DOMAIN_HOUSING,
+      DOMAIN_HEALTHCARE,
+      DOMAIN_INSURANCE,
+      DOMAIN_GOVERNMENT,
     ];
+
+    const CPRA_UNSURE = 'Unsure - I am not certain';
+    const CPRA_HUMAN_INVOLVEMENT = 'A human reviewer who knows how to interpret the output, reviews it together with other relevant information, and has authority to make or change the decision, does so before every decision';
+
+    const CO_ROLE_DEVELOPER = 'Developer - we build, sell, license or otherwise make the system available to other organizations, or we substantially modified it';
+    const CO_ROLE_DEPLOYER = 'Deployer - we use the system in decisions about people';
+    const CO_ROLE_BOTH = 'Both - we make it available to others and also use it ourselves';
+    const CO_ROLE_INTERNAL = 'Internal only - we built it only for our own internal use and do not make it available to others';
 
     function hasColoradoCoveredDomain() {
       return state.domainSelections.some(d => COLORADO_COVERED_DOMAINS.includes(d));
+    }
+
+    function coloradoRoleKey(role) {
+      if (role === CO_ROLE_DEVELOPER) return 'developer';
+      if (role === CO_ROLE_DEPLOYER) return 'deployer';
+      if (role === CO_ROLE_BOTH) return 'both';
+      if (role === CO_ROLE_INTERNAL) return 'internal';
+      return '';
     }
 
     // ── Question Definitions ─────────────────────────────
@@ -807,44 +852,93 @@
       {
         id: 'q1',
         frameworks: ['eu'],
-        text: 'Is your AI system placed on the EU market, put into service in the EU, or intended for use by people located in the EU?',
+        text: 'Is your AI system placed on the EU market or put into service in the EU, used by an organization established or located in the EU, or is its output used in the EU?',
+        helpText: 'The EU AI Act can apply to providers and deployers outside the EU when the output of the AI system is used in the EU (Article 2(1)(c)).',
         type: 'radio',
         options: ['Yes', 'No'],
       },
       {
+        id: 'q1a',
+        frameworks: ['eu'],
+        text: 'Does the AI system do any of the following? These are practices prohibited under Article 5 of the EU AI Act, subject to the conditions and narrow exceptions set out in that Article. (Select all that apply)',
+        helpText: 'Most Article 5 prohibitions have applied since 2 February 2025. The two prohibitions on generating non-consensual intimate imagery and child sexual abuse material were added by Regulation (EU) 2026/1744 and apply from 2 December 2026; for providers, they depend on the system\'s intended purpose, its reasonably foreseeable outputs, and its safeguards; use of a system is prohibited only where the deployer uses it to generate or manipulate such material (Article 5(1a)). For the intimate imagery prohibition only, editing that does not increase the exposure of depicted intimate parts or alter the nature of depicted sexual activity is not manipulation (Article 5(1b)).',
+        type: 'checkbox',
+        options: [
+          'Uses subliminal, manipulative or deceptive techniques, or exploits vulnerabilities due to age, disability, or social or economic situation, in a way that materially distorts behaviour and causes or is reasonably likely to cause significant harm',
+          'Social scoring of people that leads to detrimental treatment that is unjustified, disproportionate, or in unrelated social contexts',
+          'Predicts the risk of a person committing a crime based solely on profiling or personality traits',
+          'Creates or expands facial recognition databases through untargeted scraping of facial images from the internet or CCTV footage',
+          'Infers the emotions of people in the workplace or in education institutions (other than for medical or safety reasons)',
+          'Biometric categorisation that infers race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation',
+          'Real-time remote biometric identification in publicly accessible spaces for law enforcement',
+          'Generates or manipulates realistic intimate or sexually explicit images, video or audio of an identifiable person without their explicit consent, or child sexual abuse material',
+          'None of the above',
+        ],
+        noneOption: 'None of the above',
+        conditional: true,
+      },
+      {
+        id: 'q1b',
+        frameworks: ['eu'],
+        text: 'Does the AI system do any of the following? Article 50 transparency duties may apply. (Select all that apply)',
+        helpText: 'Article 50 duties differ for providers and deployers and have exceptions, for example where it is obvious that a person is interacting with AI, for assistive editing functions, or for some law enforcement uses. Emotion recognition and biometric categorisation here mean AI systems that infer emotions or intentions, or assign people to categories, on the basis of their biometric data: data from the technical processing of a person\'s physical, physiological or behavioural characteristics, such as facial images (Article 3(34), (39) and (40)). A tool that infers sentiment only from the content of written text does not use biometric data, so it is generally not one of these systems. Emotion recognition systems, and biometric categorisation by sensitive or protected attributes, are also listed as high-risk uses in Annex III, point 1 (where their use is permitted by law, and subject to Article 6(3)); some of these uses are prohibited under Article 5(1)(f) and (g).',
+        type: 'checkbox',
+        options: [
+          'Interacts directly with people (for example, a chatbot or voice assistant)',
+          'Generates synthetic audio, images, video or text',
+          EU_EMOTION_BIOMETRIC_OPTION,
+          'Generates or manipulates deep fake images, audio or video, or text published to inform the public on matters of public interest',
+          'None of the above',
+        ],
+        noneOption: 'None of the above',
+        conditional: true,
+      },
+      {
         id: 'q2',
         frameworks: ['cpra'],
-        text: 'Does your organization meet at least one of these thresholds: annual gross revenue over $26,625,000; processes personal data of 100,000 or more California consumers or households annually; or derives 50% or more of revenue from selling or sharing personal data?',
+        text: 'Is your organization a for-profit business that does business in California and meets at least one of these thresholds: annual gross revenue in the preceding calendar year over $26,625,000 (over $28,488,750 as of January 1, 2027); alone or in combination, annually buys, sells, or shares the personal information of 100,000 or more California consumers or households; or derives 50% or more of annual revenue from selling or sharing consumers\' personal information?',
+        helpText: 'A business can also be covered in other ways: it controls or is controlled by a business that meets a threshold, shares common branding with it, and that business shares consumers\' personal information with it; it is a joint venture or partnership of businesses in which each has at least a 40 percent interest; or it has voluntarily certified to the California Privacy Protection Agency (Civil Code 1798.140(d)). If one of these applies, answer Yes. If you are not certain, answer Unsure.',
         type: 'radio',
-        options: ['Yes', 'No', 'Unsure - I am not certain'],
+        options: ['Yes', 'No', CPRA_UNSURE],
+      },
+      {
+        id: 'q2b',
+        frameworks: ['cpra'],
+        text: 'Could the AI system be used in significant decisions about California residents, including employees, job applicants, or independent contractors?',
+        helpText: 'Under the CCPA, a "consumer" is a California resident. A significant decision is one that results in the provision or denial of financial or lending services, housing, education enrollment or opportunities, employment or independent contracting opportunities or compensation, or healthcare services (11 CCR 7001).',
+        type: 'radio',
+        options: ['Yes', 'No', 'Not sure'],
+        conditional: true,
       },
       {
         id: 'q3',
         frameworks: ['co'],
-        text: 'Does your organization do business in Colorado, or does your AI system affect individuals who are Colorado residents?',
+        text: 'Does your organization do business in Colorado, and could the AI system be used in decisions about Colorado residents, employees, or people seeking an opportunity in Colorado?',
         type: 'radio',
         options: ['Yes', 'No'],
       },
       {
         id: 'q4',
         frameworks: ['nyc'],
-        text: 'Do you use an automated tool to screen candidates for employment or employees for promotion in New York City?',
+        text: 'Does your organization (as an employer or employment agency) use a tool based on machine learning, statistical modeling, data analytics or AI that gives a score, classification or recommendation which is relied on alone, weighted more than other criteria, or used to overrule other factors, when screening candidates for jobs or employees for promotion in New York City?',
+        helpText: 'This follows the definition of an automated employment decision tool in NYC Admin. Code 20-870 and the DCWP rules (6 RCNY 5-300).',
         type: 'radio',
         options: ['Yes', 'No'],
       },
       {
         id: 'q5',
-        frameworks: ['co', 'nyc', 'cpra'],
-        text: 'Which of the following decisions does your AI system make or substantially influence? (Select all that apply)',
+        frameworks: ['co', 'cpra'],
+        text: 'Which of the following decisions does your AI system make, or help make in a way that matters (for example, its score, ranking or recommendation is used as more than a trivial factor and affects the outcome)? (Select all that apply)',
+        helpText: 'For Colorado, also include decisions about a differentiated price, cost sharing, compensation, or other material terms in these areas, but only where the decision is reasonably likely to materially limit, delay, effectively deny, or otherwise fundamentally alter access, eligibility, or opportunity. California\'s rules cover decisions that result in the provision or denial of financial or lending services, housing, education enrollment or opportunities, employment or independent contracting opportunities or compensation, or healthcare services (11 CCR 7001). Advertising and marketing, and routine low-stakes tasks such as scheduling, or summarizing information for a person without producing a score or recommendation, are generally not covered.',
         type: 'checkbox',
         options: [
-          'Employment, hiring, promotion, termination, or compensation',
-          'Education enrollment or academic assessment',
-          'Credit, lending, or financial services eligibility',
-          'Housing eligibility or rental or purchase decisions',
-          'Healthcare services or medical decisions',
-          'Insurance coverage, underwriting, pricing, or eligibility',
-          'Essential government services or public benefits',
+          DOMAIN_EMPLOYMENT,
+          DOMAIN_EDUCATION,
+          DOMAIN_CREDIT,
+          DOMAIN_HOUSING,
+          DOMAIN_HEALTHCARE,
+          DOMAIN_INSURANCE,
+          DOMAIN_GOVERNMENT,
           'None of the above',
         ],
         noneOption: 'None of the above',
@@ -852,10 +946,10 @@
       {
         id: 'q6',
         frameworks: ['cpra'],
-        text: 'When your AI system produces an output that affects a consequential decision, what is the role of humans in that process?',
+        text: 'When your AI system produces an output used in a significant decision (as defined in the California CCPA regulations), what is the role of humans in that process?',
         type: 'radio',
         options: [
-          'A human reviewer who has full authority to override the decision reviews every output before it affects anyone',
+          CPRA_HUMAN_INVOLVEMENT,
           'A human sees the output but overrides are rare in practice',
           'The system\'s output is applied automatically with no human review',
           'It varies depending on the use case',
@@ -864,17 +958,19 @@
       {
         id: 'q7',
         frameworks: ['eu'],
-        text: 'Does your system fall into any of these EU AI Act Annex III high-risk categories? (Select all that apply)',
+        text: 'Does your system fall into any of these EU AI Act high-risk areas (Annex III), or is it covered by EU product laws listed in Annex I? (Select all that apply)',
+        helpText: 'Annex III lists specific uses in each area, so pick an area only if the system is intended for one of its listed uses, not just because it operates there. Listing in Annex III does not always make a system high-risk. Under Article 6(3), a listed system is not high-risk if it meets at least one of the conditions in that Article (it only performs a narrow procedural task; it improves the result of a previously completed human activity; it detects decision-making patterns or deviations from them and is not meant to replace or influence the previously completed human assessment without proper human review; or it performs a preparatory task to an assessment for an Annex III use) and does not pose a significant risk of harm to health, safety or fundamental rights, including by not materially influencing the outcome of decisions. A listed system that profiles people is always high-risk. A provider relying on this must document the assessment before the system is placed on the market or put into service, register itself and the system in the EU database (Article 49(2)), and give the documentation of the assessment to national competent authorities on request (Article 6(4)).',
         type: 'checkbox',
         options: [
-          'Biometric identification or categorization (e.g. facial recognition, emotion recognition)',
-          'Critical infrastructure management (e.g. water, gas, electricity, transport)',
+          'Remote biometric identification, biometric categorisation by sensitive attributes, or emotion recognition (not identity verification such as face unlock). Note: emotion recognition at work or in education (except for medical or safety reasons), and biometric categorisation that infers race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation, are prohibited under Article 5, with narrow exceptions',
+          'Safety components in the management or operation of critical digital infrastructure, road traffic, or the supply of water, gas, heating or electricity',
           'Education or vocational training (e.g. admissions, assessment, exam proctoring)',
           'Employment or worker management (e.g. recruitment, performance monitoring, task allocation)',
-          'Essential private or public services (e.g. credit scoring, social benefits, emergency services)',
-          'Law enforcement (e.g. crime prediction, evidence evaluation)',
+          'Essential services (e.g. creditworthiness or credit scoring other than fraud detection, life or health insurance risk assessment and pricing, public benefits eligibility decided by or for public authorities, emergency call triage or dispatch)',
+          'Law enforcement use by or for law enforcement authorities (e.g. evidence reliability, victim or re-offending risk assessment). Note: predicting crime solely from profiling or personality traits is prohibited under Article 5',
           'Migration, asylum, or border control',
           'Administration of justice or democratic processes',
+          'Safety component of a product, or itself a product, covered by EU product laws listed in Annex I (e.g. medical devices, toys, lifts) that must undergo third-party conformity assessment because of health and safety risks. AI used only for non-safety aspects such as user assistance, performance optimisation, service efficiency, automation, convenience or quality control is not a safety component, unless its failure or malfunction would endanger health and safety (Article 6(1a) to 6(1c), added by Regulation (EU) 2026/1744). For products under Annex I Section B (for example motor vehicles, civil aviation and, since Regulation (EU) 2026/1744, machinery), the AI Act high-risk requirements apply only through those sector laws (Article 2(2))',
           'None of the above',
         ],
         noneOption: 'None of the above',
@@ -884,11 +980,13 @@
         id: 'q9',
         frameworks: ['co'],
         text: 'Which best describes your organization\'s role with this AI system?',
+        helpText: 'Under C.R.S. 6-1-1701(8)(b), an organization that develops and uses a system only for internal purposes, and does not make it available to another person for use in a consequential decision, is not a developer. It may still be a deployer.',
         type: 'radio',
         options: [
-          'Developer - we built or trained the AI system',
-          'Deployer - we use an AI system built by another company',
-          'Both - we built it and we use it ourselves',
+          CO_ROLE_DEVELOPER,
+          CO_ROLE_DEPLOYER,
+          CO_ROLE_BOTH,
+          CO_ROLE_INTERNAL,
         ],
         conditional: true,
       },
@@ -906,7 +1004,7 @@
       {
         id: 'q11',
         frameworks: ['il'],
-        text: 'Does your AI system analyze video interviews or make employment decisions affecting Illinois residents or Illinois-based employees?',
+        text: 'Does your organization ask applicants for positions based in Illinois to record video interviews that AI analyzes, or use AI in recruitment, hiring, promotion, training selection, discipline, discharge, or other terms of employment for people who work or apply to work in Illinois?',
         type: 'radio',
         options: ['Yes', 'No', 'Not sure'],
       },
@@ -915,19 +1013,29 @@
     // answers keyed by question id
     const answers = {};
 
-    // dynamic question sequence — rebuilt after each conditional answer
+    // dynamic question sequence, rebuilt after each conditional answer
     let questionSequence = [];
     let currentIndex = 0;
 
-    function buildSequence() {
+    function cpraThresholdMaybeMet() {
+      return state.cpraThreshold === 'Yes' || state.cpraThreshold === CPRA_UNSURE;
+    }
+
+    // California CCPA ADMT regulations: business threshold met or unsure, decisions may
+    // concern California residents (not answered "No"), and a significant-decision area selected.
+    function cpraMaybeInScope() {
       const hasCpraRelevantDomain = state.domainSelections.some(d => CPRA_RELEVANT_DOMAINS.includes(d));
-      const cpraMaybeInScope =
-        (state.cpraThreshold === 'Yes' || state.cpraThreshold === 'Unsure - I am not certain')
+      return cpraThresholdMaybeMet()
+        && state.cpraResidents !== 'No'
         && state.noneSelected === false
         && hasCpraRelevantDomain;
+    }
 
+    function buildSequence() {
       questionSequence = ALL_QUESTIONS.filter(q => {
-        if (q.id === 'q6') return cpraMaybeInScope;
+        if (q.id === 'q1a' || q.id === 'q1b') return state.euInScope === true;
+        if (q.id === 'q2b') return cpraThresholdMaybeMet();
+        if (q.id === 'q6') return cpraMaybeInScope();
         if (q.id === 'q7') return state.euInScope === true;
         if (q.id === 'q9') return state.coloradoInScope === true && hasColoradoCoveredDomain();
         return true;
@@ -974,7 +1082,7 @@
     }
 
     function fwLabel(fw) {
-      return { eu: 'EU AI Act', co: 'Colorado', nyc: 'NYC', cpra: 'CPRA', il: 'Illinois AI Laws' }[fw];
+      return { eu: 'EU AI Act', co: 'Colorado SB 26-189', nyc: 'NYC Local Law 144', cpra: 'California CCPA ADMT regulations', il: 'Illinois AI Employment Laws' }[fw];
     }
 
     function renderOption(q, opt, i) {
@@ -1017,10 +1125,10 @@
         if (checked.includes(q.noneOption) && checked.length > 1) {
           const justChecked = event && event.target && event.target.value;
           if (justChecked === q.noneOption) {
-            // user just clicked none — deselect everything else
+            // user just clicked none, so deselect everything else
             next = [q.noneOption];
           } else {
-            // user clicked something else — deselect none
+            // user clicked something else, so deselect none
             next = checked.filter(v => v !== q.noneOption);
           }
           // sync DOM
@@ -1063,8 +1171,19 @@
       if (qId === 'q1') {
         state.euInScope = answers.q1 === 'Yes';
       }
+      if (qId === 'q1a') {
+        state.euProhibitedSelections = answers.q1a || [];
+        state.euProhibited = state.euProhibitedSelections.some(s => s !== 'None of the above');
+      }
+      if (qId === 'q1b') {
+        state.euTransparencySelections = answers.q1b || [];
+        state.euTransparency = state.euTransparencySelections.some(s => s !== 'None of the above');
+      }
       if (qId === 'q2') {
         state.cpraThreshold = answers.q2;
+      }
+      if (qId === 'q2b') {
+        state.cpraResidents = answers.q2b;
       }
       if (qId === 'q3') {
         state.coloradoInScope = answers.q3 === 'Yes';
@@ -1078,7 +1197,7 @@
       }
       if (qId === 'q6') {
         state.humanOversight = answers.q6;
-        state.humanSafeHarbor = answers.q6 === 'A human reviewer who has full authority to override the decision reviews every output before it affects anyone';
+        state.humanSafeHarbor = answers.q6 === CPRA_HUMAN_INVOLVEMENT;
       }
       if (qId === 'q7') {
         state.annexIIISelections = answers.q7 || [];
@@ -1128,23 +1247,37 @@
     // ── Results ──────────────────────────────────────────
     function showResults() {
       // Final state commit
-      ['q1','q2','q3','q4','q5','q6','q7','q9','q10','q11'].forEach(id => {
+      ['q1','q1a','q1b','q2','q2b','q3','q4','q5','q6','q7','q9','q10','q11'].forEach(id => {
         if (answers[id] !== undefined) commitStateFromAnswer(id);
       });
 
-      // Compute results
-      const euApplies = state.euInScope && state.euHighRisk;
-      const euNotHighRisk = state.euInScope && !state.euHighRisk;
-      const euNotApplicable = !state.euInScope;
+      // Compute results. Answers to questions that were skipped (for example after
+      // going back and changing an earlier answer) are ignored by the scope checks.
+      const euInScope = state.euInScope === true;
+      const euHighRisk = euInScope && state.euHighRisk;
+      const euProhibited = euInScope && state.euProhibited;
+      const euTransparency = euInScope && state.euTransparency;
+      const euApplies = euInScope && (euHighRisk || euProhibited || euTransparency);
+      // Emotion recognition or biometric categorisation ticked, but "None" at the high-risk question.
+      const euBiometricNotHighRisk = euInScope
+        && state.euTransparencySelections.includes(EU_EMOTION_BIOMETRIC_OPTION)
+        && state.annexIIISelections.length === 1
+        && state.annexIIISelections[0] === 'None of the above';
+      const euNotHighRisk = euInScope && !euApplies;
+      const euNotApplicable = !euInScope;
 
-      const coloradoApplies = state.coloradoInScope && hasColoradoCoveredDomain();
-      const nycApplies = state.nycInScope && state.domainSelections.includes('Employment, hiring, promotion, termination, or compensation');
+      const coloradoApplies = state.coloradoInScope === true && hasColoradoCoveredDomain();
+      // A "Yes" to the NYC question is itself an employment-decision use (20-870).
+      const nycApplies = state.nycInScope === true;
 
-      const hasCpraRelevantDomain = state.domainSelections.some(d => CPRA_RELEVANT_DOMAINS.includes(d));
-      const cpraApplies = (state.cpraThreshold === 'Yes' || state.cpraThreshold === 'Unsure - I am not certain') && !state.noneSelected && hasCpraRelevantDomain;
-      const cpraPossible = cpraApplies && state.cpraThreshold === 'Unsure - I am not certain';
+      const cpraApplies = cpraMaybeInScope();
+      const cpraPossible = cpraApplies && (state.cpraThreshold === CPRA_UNSURE || state.cpraResidents === 'Not sure');
+      const cpraSafeHarbor = cpraApplies && state.humanSafeHarbor;
 
       const illinoisApplies = state.illinoisInScope === true;
+      // A "Not sure" answer gets the same "May need further review" label as California "Unsure".
+      const illinoisPossible = illinoisApplies && answers.q11 === 'Not sure';
+      const coloradoRole = coloradoApplies ? coloradoRoleKey(state.coloradoRole) : '';
 
       const anyFrameworkApplies =
         euApplies ||
@@ -1154,11 +1287,11 @@
         illinoisApplies;
 
       const resultsObject = {
-        eu: { applies: euApplies, highRisk: state.euHighRisk },
-        colorado: { applies: coloradoApplies, role: state.coloradoRole },
+        eu: { applies: euApplies, inScope: euInScope, highRisk: euHighRisk, prohibitedPractice: euProhibited, transparency: euTransparency },
+        colorado: { applies: coloradoApplies, role: coloradoRole },
         nyc: { applies: nycApplies },
-        cpra: { applies: cpraApplies, possibleScope: cpraPossible, safeHarbor: state.humanSafeHarbor },
-        illinois: { applies: illinoisApplies },
+        cpra: { applies: cpraApplies, possibleScope: cpraPossible, safeHarbor: cpraSafeHarbor },
+        illinois: { applies: illinoisApplies, possibleScope: illinoisPossible },
       };
 
       document.getElementById('quizSection').classList.remove('active');
@@ -1182,11 +1315,11 @@
       // framework cards
       const cards = document.getElementById('frameworkCards');
       cards.innerHTML = [
-        renderEUCard(euApplies, euNotHighRisk, euNotApplicable),
-        renderColoradoCard(coloradoApplies),
+        renderEUCard(euApplies, euNotHighRisk, euNotApplicable, { highRisk: euHighRisk, prohibited: euProhibited, transparency: euTransparency, biometricNotHighRisk: euBiometricNotHighRisk }),
+        renderColoradoCard(coloradoApplies, coloradoRole),
         renderNYCCard(nycApplies),
-        renderCPRACard(cpraApplies, cpraPossible),
-        renderIllinoisCard(illinoisApplies),
+        renderCPRACard(cpraApplies, cpraPossible, cpraSafeHarbor),
+        renderIllinoisCard(illinoisApplies, illinoisPossible),
       ].join('');
 
       // store results for email
@@ -1199,8 +1332,9 @@
     function hasUncertaintyFlags() {
       return (
         (state.docStatus && (state.docStatus.startsWith('No') || state.docStatus.startsWith('Partially'))) ||
-        answers.q2 === 'Unsure - I am not certain' ||
-        answers.q6 === 'It varies depending on the use case' ||
+        answers.q2 === CPRA_UNSURE ||
+        (cpraThresholdMaybeMet() && answers.q2b === 'Not sure') ||
+        (cpraMaybeInScope() && answers.q6 === 'It varies depending on the use case') ||
         answers.q11 === 'Not sure'
       );
     }
@@ -1282,18 +1416,55 @@
       </div>`;
     }
 
-    function renderEUCard(euApplies, euNotHighRisk, euNotApplicable) {
-      if (euApplies) {
-        return `<div class="fw-card fw-card--eu">
-          <div class="fw-card__header">
+    // Result texts shared with the results email (berly-api src/routes/screenerResults.ts).
+    // Keep the two in step.
+    const RESULT_TEXT = {
+      euKeyDates: 'Article 5 prohibitions have applied since 2 February 2025, and two new Article 5 prohibitions added by Regulation (EU) 2026/1744 have applied since 2 December 2026. Article 50 transparency obligations have applied since 2 August 2026 (since 2 December 2026 for Article 50(2) marking by generative AI systems placed on the market before 2 August 2026). Annex III high-risk obligations apply from 2 December 2027 and Annex I product-embedded high-risk obligations from 2 August 2028 (Regulation (EU) 2026/1744). Apart from the Article 5 prohibitions, high-risk systems placed on the market or put into service before those dates are covered only if their design changes significantly from then on, except that high-risk systems intended for use by public authorities must comply by 2 August 2030 (Article 111(2)). AI systems that are components of the large-scale EU IT systems listed in Annex X follow separate rules (Article 111(1)).',
+      euNotFlaggedInScope: 'Your answers did not flag the EU AI Act for review in this screen. It may still apply if facts differ or change. Some duties apply to every provider and deployer of an AI system covered by the Act, for example taking measures to support the development of AI literacy of staff and others who operate or use AI systems on their behalf (Article 4). Other duties may apply depending on the system and its use. Confirm with a qualified professional.',
+      euNotFlaggedOutOfScope: 'Your answers did not flag the EU AI Act. It can still apply to organizations outside the EU when the AI system\'s output is used in the EU (Article 2(1)(c)). Re-check if facts differ or change, and confirm with a qualified professional.',
+      euProhibited: 'Possible prohibited practice. Your answers indicate a practice listed in Article 5 of the EU AI Act. Article 5 prohibits these practices, subject to the conditions and narrow exceptions set out in that Article. Seek prompt legal review before placing the system on the market, putting it into service, or using it.',
+      euHighRiskCaveat: 'Listing in Annex III does not always make a system high-risk: under Article 6(3), a listed system is not high-risk if it meets at least one of the conditions in that Article (for example, it only performs a narrow procedural or preparatory task) and does not pose a significant risk of harm, including by not materially influencing the outcome of decisions, unless it profiles people. A provider relying on this must document the assessment before the system is placed on the market or put into service, register itself and the system in the EU database (Article 49(2)), and give the documentation of the assessment to national competent authorities on request (Article 6(4)).',
+      euDeployerNote: 'Most of these are provider duties. Deployers have separate duties, such as following instructions for use, human oversight, monitoring, log keeping, informing workers, and for some deployers a fundamental rights impact assessment (Articles 26-27).',
+      euTransparency: 'Article 50 transparency topics may include: telling people they are interacting with an AI system; machine-readable marking of AI-generated audio, image, video or text; informing people exposed to emotion recognition or biometric categorisation; and disclosing deep fakes and AI-generated or manipulated text published to inform the public on matters of public interest, subject to the exceptions in Article 50. Emotion recognition systems, and biometric categorisation by sensitive or protected attributes, are also listed as high-risk uses in Annex III, point 1 (where their use is permitted by law, and subject to Article 6(3)); some of these uses are prohibited under Article 5(1)(f) and (g). Both terms cover only AI systems that work on people\'s biometric data, such as facial images (Article 3(39) and (40)), not, for example, sentiment analysis of written text alone.',
+      coIntro: 'SB 26-189 repealed and re-enacted Colorado\'s prior AI provisions and applies from January 1, 2027. The Colorado Department of Law filed its final implementing rules (4 CCR 904-6) on December 9, 2026. The Attorney General\'s cover letter says the rules take effect on January 14, 2027, and that the office will not take enforcement action under the act for the first three months after that date. Confirm the current requirements before relying on this summary.',
+      coNotFlagged: 'Your answers did not flag Colorado SB 26-189 for further review in this screen. It may still apply if facts differ or change, for example if the organization does business in Colorado and the system is used to materially influence consequential decisions about Colorado residents, employees, or people seeking an opportunity in Colorado. Confirm with a qualified professional.',
+      coInternal: 'You indicated the system is built and used only internally. Under C.R.S. 6-1-1701(8)(b)(I)(B), an organization that develops and uses a system for internal purposes, and does not make it available to another person for use in a consequential decision, is not a developer. Deployer duties may still apply.',
+      coRoleUnknown: 'Your role was not identified. Developer duties (C.R.S. 6-1-1702) and deployer duties (C.R.S. 6-1-1703 to 6-1-1705) differ; confirm which apply.',
+      coExemptions: 'Some organizations have special rules or exclusions, including insurers and affiliated entities subject to C.R.S. 10-3-1104.9 (the statute treats them as in compliance in the practice of insurance, but not for uses related to their own employment decisions or employment opportunities; an insurer not treated as compliant must still give the C.R.S. 6-1-1704(3) notice and disclosures, to the extent applicable; Berly cannot confirm that any exclusion applies to you), HIPAA covered entities doing business in Colorado, and their business associates for services rendered to a covered entity (C.R.S. 6-1-1701 to 6-1-1706 do not apply, except for consequential decisions related to employment or an employment opportunity; a covered entity that is a health-care provider qualifies only if it operates from a location in Colorado; covered entities must give patients a general notice of their use of advanced technologies, including covered ADMT, and must give specific disclosures when covered ADMT is used to determine a patient\'s eligibility for financial assistance), and medical devices overseen by the U.S. Food and Drug Administration (C.R.S. 6-1-1708). The Colorado Attorney General\'s December 11, 2026 cover letter says that, as written, the act does not apply to government entities, and asks the General Assembly to review this.',
+      nycKeyDates: 'In effect since January 1, 2023; DCWP enforcement began July 5, 2023.',
+      nycNotFlagged: 'Your answers did not flag NYC Local Law 144 for further review in this screen. It may still apply if facts differ or change, for example if a tool is used to substantially assist or replace decisions when screening candidates for jobs or employees for promotion in New York City. Confirm with a qualified professional.',
+      cpraKeyDates: 'ADMT requirements apply from January 1, 2027, including for ADMT already used for significant decisions before then (11 CCR 7200(b)). A risk assessment is required before starting processing covered by 11 CCR 7150, including using ADMT for a significant decision; for covered processing that began before January 1, 2026 and continues, by December 31, 2027. Information about risk assessments conducted in 2026 and 2027 must be submitted to the CPPA by April 1, 2028 (11 CCR 7155, 7157).',
+      cpraNotFlagged: 'Your answers did not flag the California CCPA ADMT regulations for further review in this screen. They may still apply if facts differ or change, for example if the organization is a business covered by the CCPA and uses ADMT to make significant decisions about California residents. Confirm with a qualified professional.',
+      cpraHumanInvolvement: 'Human involvement, as defined in 11 CCR 7001, may affect whether a technology counts as ADMT. Consult qualified counsel to confirm based on the facts.',
+      ilKeyDates: 'AIVIA in effect since January 1, 2020. HB 3773 effective January 1, 2026.',
+      ilNotFlagged: 'Your answers did not flag Illinois AI employment laws for further review in this screen. They may still apply if facts differ or change, for example if AI is used in hiring, video interview analysis, or other employment decisions for people who work or apply to work in Illinois. Confirm with a qualified professional.',
+    };
+
+    function cardHeader(name, jurisdiction, badgeClass, badgeText) {
+      return `<div class="fw-card__header">
             <div>
-              <div class="fw-card__name">EU AI Act</div>
-              <div class="fw-card__jurisdiction">European Union</div>
+              <div class="fw-card__name">${name}</div>
+              <div class="fw-card__jurisdiction">${jurisdiction}</div>
             </div>
-            <span class="fw-card__badge badge--inscope">May be relevant for review</span>
-          </div>
-          <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers, especially if the system is used in a high-impact area listed in Annex III. Relevant documentation topics may include technical documentation, high-risk AI system records, and Article 50 transparency documentation, depending on the final legal/compliance analysis.</p>
-          <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
+            <span class="fw-card__badge ${badgeClass}">${badgeText}</span>
+          </div>`;
+    }
+
+    function notFlaggedCard(cls, name, jurisdiction, text) {
+      return `<div class="fw-card ${cls}">
+          ${cardHeader(name, jurisdiction, 'badge--notscope', 'Not flagged by this screen')}
+          <p class="fw-card__explanation">${escHtml(text)}</p>
+        </div>`;
+    }
+
+    function renderEUCard(euApplies, euNotHighRisk, euNotApplicable, flags) {
+      if (euApplies) {
+        const prohibitedNote = flags.prohibited
+          ? `<div class="card-note card-note--amber">${escHtml(RESULT_TEXT.euProhibited)}</div>` : '';
+        const biometricNote = flags.biometricNotHighRisk
+          ? `<div class="card-note card-note--amber">${escHtml(EU_BIOMETRIC_NOT_HIGH_RISK_NOTE)}</div>` : '';
+        const highRiskSection = flags.highRisk ? `
+          <p class="fw-card__enforcement"><strong>High-risk documentation topics may include:</strong></p>
           <ul class="fw-card__obligations">
             <li>Technical documentation</li>
             <li>Risk management documentation</li>
@@ -1302,100 +1473,74 @@
             <li>Human oversight documentation</li>
             <li>EU database registration, where applicable</li>
           </ul>
-          <p class="fw-card__enforcement"><strong>Key dates:</strong> Article 50 transparency obligations: 2 August 2026. Certain Article 50(2) pre-existing-system transitions: 2 December 2026. Annex III high-risk system obligations: 2 December 2027. Annex I product-embedded high-risk system obligations: 2 August 2028, where applicable.</p>
+          <p class="fw-card__explanation">${escHtml(RESULT_TEXT.euDeployerNote)}</p>
+          <p class="fw-card__explanation">${escHtml(RESULT_TEXT.euHighRiskCaveat)}</p>` : '';
+        const transparencySection = flags.transparency
+          ? `<p class="fw-card__explanation">${escHtml(RESULT_TEXT.euTransparency)}</p>` : '';
+        return `<div class="fw-card fw-card--eu">
+          ${cardHeader('EU AI Act', 'European Union', 'badge--inscope', 'May be relevant for review')}
+          <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers. Duties depend on whether your organization is a provider or deployer, the system's intended purpose and use, and the final legal/compliance analysis.</p>
+          ${prohibitedNote}
+          ${biometricNote}
+          ${highRiskSection}
+          ${transparencySection}
+          <p class="fw-card__enforcement"><strong>Key dates:</strong> ${escHtml(RESULT_TEXT.euKeyDates)}</p>
         </div>`;
       }
       if (euNotHighRisk) {
-        return `<div class="fw-card fw-card--eu">
-          <div class="fw-card__header">
-            <div>
-              <div class="fw-card__name">EU AI Act</div>
-              <div class="fw-card__jurisdiction">European Union</div>
-            </div>
-            <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-          </div>
-          <p class="fw-card__explanation">Your answers did not flag this framework for high-risk AI documentation review. Other transparency or governance obligations may still need separate review depending on the system and context.</p>
-        </div>`;
+        return notFlaggedCard('fw-card--eu', 'EU AI Act', 'European Union', RESULT_TEXT.euNotFlaggedInScope);
       }
       // euNotApplicable
-      return `<div class="fw-card fw-card--eu">
-        <div class="fw-card__header">
-          <div>
-            <div class="fw-card__name">EU AI Act</div>
-            <div class="fw-card__jurisdiction">European Union</div>
-          </div>
-          <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-        </div>
-        <p class="fw-card__explanation">Your answers did not flag this framework for high-risk AI documentation review. Other transparency or governance obligations may still need separate review depending on the system and context.</p>
-      </div>`;
+      return notFlaggedCard('fw-card--eu', 'EU AI Act', 'European Union', RESULT_TEXT.euNotFlaggedOutOfScope);
     }
 
-    function renderColoradoCard(coloradoApplies) {
+    function renderColoradoCard(coloradoApplies, role) {
       if (!coloradoApplies) {
         return `<div class="fw-card fw-card--co">
-          <div class="fw-card__header">
-            <div>
-              <div class="fw-card__name">Colorado ADMT Act / SB 26-189</div>
-              <div class="fw-card__jurisdiction">Colorado, USA</div>
-            </div>
-            <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-          </div>
-          <p class="fw-card__explanation">Your answers did not flag the Colorado Automated Decision-Making Technology Act / SB 26-189 for further review in this screen. Separate review may still be needed if facts change or the system affects Colorado residents. SB 26-189 repealed and re-enacted Colorado's prior AI provisions. Rules are pending; confirm final requirements before relying on this summary.</p>
+          ${cardHeader('Colorado SB 26-189', 'Colorado, USA', 'badge--notscope', 'Not flagged by this screen')}
+          <p class="fw-card__explanation">${escHtml(RESULT_TEXT.coNotFlagged)}</p>
+          <p class="fw-card__explanation">${escHtml(RESULT_TEXT.coIntro)}</p>
         </div>`;
       }
 
-      const role = state.coloradoRole || '';
-      const isDev = role.startsWith('Developer') || role.startsWith('Both');
-      const isDep = role.startsWith('Deployer') || role.startsWith('Both');
+      const isDev = role === 'developer' || role === 'both';
+      const isDep = role === 'deployer' || role === 'both' || role === 'internal';
 
       const devObligations = isDev ? `
-        <li>Information about intended uses, known limitations, and relevant system documentation</li>
-        <li>Documentation that may support deployer impact assessment work</li>
-        <li>Public statement information, where applicable</li>
-        <li>Algorithmic discrimination reporting considerations, where applicable</li>` : '';
+        <li>Documentation for deployers: intended uses and known harmful or inappropriate uses, categories of training data, known limitations and risks, instructions for appropriate use, monitoring, and meaningful human review, and information the deployer reasonably needs to give the notices in C.R.S. 6-1-1704 (C.R.S. 6-1-1702(1)); applies where the system was marketed, advertised, configured, contracted, sold or licensed to materially influence consequential decisions (C.R.S. 6-1-1702(3))</li>
+        <li>Notices to deployers of material updates or changes (C.R.S. 6-1-1702(2)); the same limit as above applies (C.R.S. 6-1-1702(3))</li>
+        <li>Records kept for at least three years (C.R.S. 6-1-1702(4))</li>` : '';
 
       const depObligations = isDep ? `
-        <li>Risk management program documentation</li>
-        <li>Impact assessment documentation</li>
-        <li>Consumer notice, correction, and appeal-related documentation</li>
-        <li>Periodic review records</li>` : '';
+        <li>Clear and conspicuous notice before covered ADMT is used in a consequential decision (C.R.S. 6-1-1704(1)-(2))</li>
+        <li>Disclosure within 30 days after making a decision with an adverse outcome (C.R.S. 6-1-1704(3))</li>
+        <li>After an adverse outcome, on the consumer's request: instructions for requesting and correcting personal data, and meaningful human review and reconsideration where commercially reasonable (C.R.S. 6-1-1705(1))</li>
+        <li>Records kept for at least three years after each consequential decision (C.R.S. 6-1-1703)</li>` : '';
+
+      let roleNote = '';
+      if (role === 'internal') roleNote = `<div class="card-note card-note--teal">${escHtml(RESULT_TEXT.coInternal)}</div>`;
+      else if (!isDev && !isDep) roleNote = `<div class="card-note card-note--teal">${escHtml(RESULT_TEXT.coRoleUnknown)}</div>`;
+
+      const obligationsList = (devObligations || depObligations) ? `
+        <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
+        <ul class="fw-card__obligations">${devObligations}${depObligations}</ul>` : '';
 
       return `<div class="fw-card fw-card--co">
-        <div class="fw-card__header">
-          <div>
-            <div class="fw-card__name">Colorado ADMT Act / SB 26-189</div>
-            <div class="fw-card__jurisdiction">Colorado, USA</div>
-          </div>
-          <span class="fw-card__badge badge--inscope">May be relevant for review</span>
-        </div>
-        <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the system uses covered automated decision-making technology to make or materially influence consequential decisions involving Colorado consumers. Relevant documentation topics may include system documentation, risk management, notice, human review, and review-related records, depending on the facts. SB 26-189 repealed and re-enacted Colorado's prior AI provisions. Rules are pending; confirm final requirements before relying on this summary.</p>
-        <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
-        <ul class="fw-card__obligations">${devObligations}${depObligations}</ul>
+        ${cardHeader('Colorado SB 26-189', 'Colorado, USA', 'badge--inscope', 'May be relevant for review')}
+        <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the system is covered automated decision-making technology used to make or materially influence consequential decisions about Colorado consumers. Relevant documentation topics may include system documentation, notices, adverse outcome disclosures, human review, and records, depending on the facts. ${escHtml(RESULT_TEXT.coIntro)}</p>
+        ${roleNote}
+        ${obligationsList}
+        <p class="fw-card__explanation">${escHtml(RESULT_TEXT.coExemptions)}</p>
         <p class="fw-card__enforcement"><strong>Key date:</strong> January 1, 2027</p>
       </div>`;
     }
 
     function renderNYCCard(nycApplies) {
       if (!nycApplies) {
-        return `<div class="fw-card fw-card--nyc">
-          <div class="fw-card__header">
-            <div>
-              <div class="fw-card__name">NYC Local Law 144</div>
-              <div class="fw-card__jurisdiction">New York City, USA</div>
-            </div>
-            <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-          </div>
-          <p class="fw-card__explanation">Your answers did not flag NYC Local Law 144 for further review in this screen. Separate review may still be needed if the tool is used for employment decisions involving New York City candidates or employees.</p>
-        </div>`;
+        return notFlaggedCard('fw-card--nyc', 'NYC Local Law 144', 'New York City, USA', RESULT_TEXT.nycNotFlagged);
       }
       return `<div class="fw-card fw-card--nyc">
-        <div class="fw-card__header">
-          <div>
-            <div class="fw-card__name">NYC Local Law 144</div>
-            <div class="fw-card__jurisdiction">New York City, USA</div>
-          </div>
-          <span class="fw-card__badge badge--inscope">May be relevant for review</span>
-        </div>
+        ${cardHeader('NYC Local Law 144', 'New York City, USA', 'badge--inscope', 'May be relevant for review')}
         <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the system is used as an automated employment decision tool. Relevant documentation topics may include bias audit and notice records, depending on how the tool is used.</p>
         <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
         <ul class="fw-card__obligations">
@@ -1404,39 +1549,24 @@
           <li>Candidate or employee notice timing</li>
           <li>Data type, source, and retention-policy disclosure information</li>
         </ul>
-        <p class="fw-card__enforcement"><strong>In effect since:</strong> July 5, 2023</p>
+        <p class="fw-card__enforcement"><strong>Key dates:</strong> ${escHtml(RESULT_TEXT.nycKeyDates)}</p>
       </div>`;
     }
 
-    function renderCPRACard(cpraApplies, cpraPossible) {
+    function renderCPRACard(cpraApplies, cpraPossible, cpraSafeHarbor) {
       if (!cpraApplies) {
-        return `<div class="fw-card fw-card--cpra">
-          <div class="fw-card__header">
-            <div>
-              <div class="fw-card__name">CPRA ADMT</div>
-              <div class="fw-card__jurisdiction">California, USA</div>
-            </div>
-            <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-          </div>
-          <p class="fw-card__explanation">Your answers did not flag CPRA ADMT for further review in this screen. Separate review may still be needed if the organization meets CCPA thresholds or uses ADMT in covered ways.</p>
-        </div>`;
+        return notFlaggedCard('fw-card--cpra', 'California CCPA ADMT regulations', 'California, USA', RESULT_TEXT.cpraNotFlagged);
       }
 
       const badge = cpraPossible
-        ? `<span class="fw-card__badge badge--possible">May need further review</span>`
-        : `<span class="fw-card__badge badge--inscope">May be relevant for review</span>`;
+        ? ['badge--possible', 'May need further review']
+        : ['badge--inscope', 'May be relevant for review'];
 
-      const safeNote = state.humanSafeHarbor ? `<div class="card-note card-note--teal">Human involvement may affect whether certain ADMT requirements are relevant. Consult qualified counsel to confirm based on the facts.</div>` : '';
+      const safeNote = cpraSafeHarbor ? `<div class="card-note card-note--teal">${escHtml(RESULT_TEXT.cpraHumanInvolvement)}</div>` : '';
 
       return `<div class="fw-card fw-card--cpra">
-        <div class="fw-card__header">
-          <div>
-            <div class="fw-card__name">CPRA ADMT</div>
-            <div class="fw-card__jurisdiction">California, USA</div>
-          </div>
-          ${badge}
-        </div>
-        <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the system uses automated decisionmaking technology in ways covered by the regulations. Relevant documentation topics may include notice, opt-out, access, and risk-related documentation, depending on the facts and timeline.</p>
+        ${cardHeader('California CCPA ADMT regulations', 'California, USA', badge[0], badge[1])}
+        <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the business uses automated decisionmaking technology (ADMT) to make significant decisions about California residents (11 CCR 7200-7222). Relevant documentation topics may include notice, opt-out, access, and risk-related documentation, depending on the facts and timeline.</p>
         ${safeNote}
         <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
         <ul class="fw-card__obligations">
@@ -1446,41 +1576,28 @@
           <li>Risk-related documentation</li>
           <li>Timeline and submission tracking, where applicable</li>
         </ul>
-        <p class="fw-card__enforcement"><strong>Key date:</strong> January 1, 2027</p>
+        <p class="fw-card__enforcement"><strong>Key dates:</strong> ${escHtml(RESULT_TEXT.cpraKeyDates)}</p>
       </div>`;
     }
 
-    function renderIllinoisCard(illinoisApplies) {
+    function renderIllinoisCard(illinoisApplies, illinoisPossible) {
       if (!illinoisApplies) {
-        return `<div class="fw-card fw-card--il">
-          <div class="fw-card__header">
-            <div>
-              <div class="fw-card__name">Illinois AI Employment Laws</div>
-              <div class="fw-card__jurisdiction">Illinois, USA</div>
-            </div>
-            <span class="fw-card__badge badge--notscope">Not flagged by this screen</span>
-          </div>
-          <p class="fw-card__explanation">Your answers did not flag Illinois AI employment laws for further review in this screen. Separate review may still be needed if the system is used in employment, hiring, video interview analysis, or employment decision workflows.</p>
-        </div>`;
+        return notFlaggedCard('fw-card--il', 'Illinois AI Employment Laws', 'Illinois, USA', RESULT_TEXT.ilNotFlagged);
       }
       return `<div class="fw-card fw-card--il">
-        <div class="fw-card__header">
-          <div>
-            <div class="fw-card__name">Illinois AI Employment Laws</div>
-            <div class="fw-card__jurisdiction">Illinois, USA</div>
-          </div>
-          <span class="fw-card__badge badge--inscope">May be relevant for review</span>
-        </div>
+        ${illinoisPossible
+          ? cardHeader('Illinois AI Employment Laws', 'Illinois, USA', 'badge--possible', 'May need further review')
+          : cardHeader('Illinois AI Employment Laws', 'Illinois, USA', 'badge--inscope', 'May be relevant for review')}
         <p class="fw-card__explanation">This framework may be useful to discuss with legal or compliance reviewers if the system is used in employment, hiring, video interview analysis, or employment decision workflows. Relevant documentation topics may include consent, disclosure, notice, and reporting-related records, depending on how the system is used.</p>
         <p class="fw-card__enforcement"><strong>Relevant documentation topics may include:</strong></p>
         <ul class="fw-card__obligations">
           <li>Candidate consent information for AI video interview analysis</li>
           <li>AI use disclosure information</li>
           <li>Video deletion request process information</li>
-          <li>Employment decision notice information</li>
+          <li>AI use notice to employees (775 ILCS 5/2-102(L)(2)); the Act defines employees to include apprenticeship applicants, and the statute does not expressly require notice to other job applicants; check whether the Illinois Department of Human Rights has adopted final rules on who must get notice, and when and how</li>
           <li>Demographic reporting considerations in limited cases</li>
         </ul>
-        <p class="fw-card__enforcement"><strong>Key dates:</strong> AIVIA in effect since January 1, 2020. HB 3773 effective January 1, 2026.</p>
+        <p class="fw-card__enforcement"><strong>Key dates:</strong> ${escHtml(RESULT_TEXT.ilKeyDates)}</p>
       </div>`;
     }
 
@@ -1514,6 +1631,12 @@
         return;
       }
       emailInput.style.borderColor = '';
+      if (!screenerTurnstileToken) {
+        status.textContent = 'Please complete the verification below, then send again.';
+        status.style.color = '#b91c1c';
+        status.style.display = 'block';
+        return;
+      }
       submitButton.disabled = true;
       submitButton.textContent = 'Sending...';
       status.style.display = 'none';
@@ -1521,6 +1644,7 @@
       try {
         const results = window._screeningResults;
         const response = await fetch('https://berly-api.berly.workers.dev/screener-results', {
+          ...(typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? { signal: AbortSignal.timeout(30000) } : {}),
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1529,6 +1653,8 @@
             page: window.location.href,
             ...(document.referrer ? { referrer: document.referrer } : {}),
             results,
+            turnstileToken: screenerTurnstileToken,
+            marketingConsent: document.getElementById('screenerConsent')?.checked === true,
             attribution: window.BerlyAttribution?.getAttribution() || {
               firstTouch: null,
               lastTouch: null,
@@ -1537,20 +1663,65 @@
             },
           }),
         });
+        if (response.status === 429) throw new Error('rate_limited');
         if (!response.ok) throw new Error(`Screener request failed with ${response.status}`);
+        const data = await response.json().catch(() => null);
+        if (!data || data.emailSent === false) throw new Error('email_not_sent');
 
         document.getElementById('emailRow').style.display = 'none';
         status.textContent = `Results sent to ${email}. Check your inbox.`;
+        // Say so if the opt-in was ticked but the address could not be saved.
+        if (document.getElementById('screenerConsent')?.checked === true && data.leadStored === false) {
+          status.textContent += ' We could not add you to the update list. Email support@berly.app if you want updates.';
+        }
         status.style.color = '';
         status.style.display = 'block';
-      } catch (_) {
-        status.textContent = 'We could not send your results right now. Please try again.';
+      } catch (err) {
+        resetScreenerTurnstile();
+        status.textContent = err && err.message === 'rate_limited'
+          ? 'The daily limit for results emails has been reached. Please try again tomorrow.'
+          : 'We could not send your results right now. Please try again.';
         status.style.color = '#b91c1c';
         status.style.display = 'block';
         submitButton.disabled = false;
         submitButton.textContent = 'Send My Results';
       }
     });
+
+    // ── Human check (Cloudflare Turnstile) ───────────────
+    // The results email is only sent with a valid token; the API refuses
+    // requests without one, which stops bots from sending mass email.
+    const SCREENER_TURNSTILE_SITE_KEY = '0x4AAAAAADp5oAwVESfZrlPj';
+    let screenerTurnstileToken = '';
+    let screenerTurnstileId;
+    let screenerTurnstileWaits = 0;
+    function renderScreenerTurnstile() {
+      const container = document.getElementById('screenerTurnstile');
+      if (!container || screenerTurnstileId !== undefined) return;
+      if (!window.turnstile || typeof window.turnstile.render !== 'function') {
+        // Give the verification script about 15 seconds, then say it could not load
+        // (for example, when a browser extension blocks it).
+        if (++screenerTurnstileWaits > 100) {
+          container.textContent = 'The verification check could not load. Please allow challenges.cloudflare.com or try another browser, then reload the page.';
+          return;
+        }
+        window.setTimeout(renderScreenerTurnstile, 150);
+        return;
+      }
+      screenerTurnstileId = window.turnstile.render(container, {
+        sitekey: SCREENER_TURNSTILE_SITE_KEY,
+        callback: (token) => { screenerTurnstileToken = token; },
+        'expired-callback': () => { screenerTurnstileToken = ''; },
+        'error-callback': () => { screenerTurnstileToken = ''; },
+      });
+    }
+    function resetScreenerTurnstile() {
+      screenerTurnstileToken = '';
+      if (window.turnstile && screenerTurnstileId !== undefined) {
+        try { window.turnstile.reset(screenerTurnstileId); } catch (_) {}
+      }
+    }
+    renderScreenerTurnstile();
 
     document.getElementById('emailSkip').addEventListener('click', () => {
       document.getElementById('ctaSection').scrollIntoView({ behavior: 'smooth' });
