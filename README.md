@@ -13,7 +13,9 @@ Marketing site for [Berly](https://berly.app), desktop AI compliance documentati
 - `deadlines.html`: free deadlines and documentation-reference page
 - `crosswalk.html`: documentation crosswalk across frameworks
 - `feedback.html`: lightweight visitor feedback form
-- `privacy.html`: privacy notice for the free screener
+- `privacy.html`: privacy notice (screener, purchases, app, feedback)
+- `terms.html`: license agreement, written from `ai-act-compass/src/lib/terms.ts`
+- `buy.html`: agreement step before the Stripe payment link
 - `assets/`: icons, images, OG image, PDF assets, and other static files
 
 ## Product positioning

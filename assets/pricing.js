@@ -7,6 +7,9 @@
 //
 // BEFORE DEPLOYING: paste the two Stripe payment link URLs below. While a link
 // is empty, buy buttons fall back to the pricing section instead of a checkout.
+//
+// Buyers reach a link only through buy.html, where they agree to the terms and
+// confirm a business purchase from outside Quebec.
 (function () {
   'use strict';
 
@@ -18,17 +21,23 @@
   var link = launch ? LAUNCH_LINK : REGULAR_LINK;
 
   function apply() {
+    // Buy buttons open the agreement page (/buy). Only that page opens Stripe.
     document.querySelectorAll('[data-buy-link]').forEach(function (a) {
-      if (link) {
-        a.setAttribute('href', link);
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener');
-      } else {
-        // No checkout link yet: stay on this page and go to the pricing section.
-        a.setAttribute('href', '/#pricing');
-        a.removeAttribute('target');
-      }
+      // No checkout link yet: stay on the site and go to the pricing section.
+      a.setAttribute('href', link ? '/buy' : '/#pricing');
+      a.removeAttribute('target');
     });
+    var button = document.querySelector('[data-checkout]');
+    if (button) {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-agree]'));
+      var agreed = function () { return boxes.every(function (b) { return b.checked; }); };
+      var refresh = function () { button.disabled = !link || !agreed(); };
+      boxes.forEach(function (b) { b.addEventListener('change', refresh); });
+      button.addEventListener('click', function () {
+        if (link && agreed()) window.location.href = link;
+      });
+      refresh();
+    }
     document.querySelectorAll('[data-price-now]').forEach(function (el) {
       el.textContent = launch ? '$349' : '$449';
     });

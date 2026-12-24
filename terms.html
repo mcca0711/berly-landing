@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/assets/attribution.js" defer></script>
+  <script src="/assets/pricing.js" defer></script>
+  <title>Berly Terms of Use</title>
+  <link rel="canonical" href="https://berly.app/terms">
+  <meta name="description" content="The license agreement and compliance disclaimer for Berly, a Windows app for business use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://berly.app/terms">
+  <meta property="og:title" content="Berly Terms of Use">
+  <meta property="og:description" content="The license agreement and compliance disclaimer for Berly, a Windows app for business use.">
+  <meta property="og:image" content="https://berly.app/assets/og-image.png">
+  <meta property="og:site_name" content="Berly">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Berly Terms of Use">
+  <meta name="twitter:description" content="The license agreement and compliance disclaimer for Berly, a Windows app for business use.">
+  <meta name="twitter:image" content="https://berly.app/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/icon.ico">
+  <link rel="stylesheet" href="assets/motion.css">
+  <script src="assets/motion.js" defer></script>
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn--primary {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+    .btn--primary:hover { background: #2563eb; }
+    .btn--primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+    }
+    .navbar__inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .navbar__logo {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .navbar__mascot {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 22px;
+      flex: 1;
+    }
+    .navbar__link {
+      color: rgba(255,255,255,0.68);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .navbar__link:hover { color: #ffffff; }
+    .navbar .btn { flex-shrink: 0; padding: 10px 18px; font-size: 0.92rem; }
+    .feedback {
+      flex: 1;
+      padding: 76px 24px 88px;
+    }
+    .feedback__inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .feedback__eyebrow {
+      color: #3b82f6;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .feedback__title {
+      color: #0f172a;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+    .feedback__intro {
+      color: #475569;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 30px;
+    }
+    .feedback-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      color: #0f172a;
+      font: inherit;
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+      outline: none;
+    }
+    .form-help {
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .turnstile-wrap {
+      margin-top: 22px;
+    }
+    .form-status {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .form-status--success { color: #15803d; }
+    .form-status--error { color: #b91c1c; }
+    .verification-refresh {
+      display: none;
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #334155;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .verification-refresh:hover {
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+    .verification-refresh.is-visible {
+      display: inline-block;
+    }
+    .footer {
+      background: #0f172a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 24px;
+    }
+    .footer__inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer__logo {
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .footer__right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__email {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+    .footer__email:hover { color: #ffffff; }
+    .footer__disclaimer {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.75rem;
+    }
+    @media (max-width: 768px) {
+      .navbar__inner {
+        padding: 12px 16px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .navbar__links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        gap: 14px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .navbar__link { white-space: nowrap; font-size: 0.85rem; }
+      .navbar .btn { padding: 9px 14px; font-size: 0.86rem; }
+      .feedback { padding: 52px 18px 64px; }
+      .feedback-card { padding: 22px; }
+      .footer__inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer__right {
+        gap: 8px;
+        justify-content: center;
+      }
+    }
+      .prose h2 { font-size: 1.25rem; margin: 28px 0 8px; color: #0f172a; }
+    .prose p, .prose li { line-height: 1.7; color: #334155; margin-bottom: 10px; }
+    .prose ul { padding-left: 22px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo">
+        <img src="assets/mascot.png" alt="Berly" class="navbar__mascot">
+        Berly
+      </a>
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a href="/ai-compliance-documentation" class="navbar__link">AI System Records</a>
+        <a href="/about" class="navbar__link">About</a>
+        <a href="/classifier" class="navbar__link">Free Classifier</a>
+        <a href="/deadlines" class="navbar__link">Deadlines</a>
+        <a href="/crosswalk" class="navbar__link">Crosswalk</a>
+      </nav>
+      <a href="/#pricing" data-buy-link class="btn btn--primary navbar__cta" target="_blank" rel="noopener">Get Berly for Windows</a>
+    </div>
+  </header>
+
+  <main class="feedback">
+    <div class="feedback__inner prose">
+      <p class="feedback__eyebrow">Terms</p>
+      <h1 class="feedback__title">License agreement and compliance disclaimer</h1>
+      <!-- terms:start -->
+      <p class="feedback__intro">Last Updated: 2026-12-22 | Version: 1.1</p>
+      <p>IMPORTANT: Berly helps generate and organize compliance documentation by providing regulatory guidance, references, and templates. Berly does not provide legal advice, is not a law firm, and is not an official or authoritative source. You must independently verify all regulatory requirements and citations, and you are solely responsible for all compliance decisions and outcomes.</p>
+      <p>Berly is for business use only. It is not sold to residents of Quebec, Canada.</p>
+      <p>By buying, installing, or using Berly, or by clicking to agree, you confirm that you have read, understand, and agree to be bound by this Agreement. If you do not agree, do not buy, install, launch, access, or use Berly.</p>
+      <h2>1. DEFINITIONS</h2>
+      <p>"Berly" or the "App" means the Berly desktop software application, including any updates, upgrades, patches, and related documentation.</p>
+      <p>"Output" means any content, documentation, text, templates, checklists, citations, summaries, or other materials generated, suggested, exported, or displayed by Berly.</p>
+      <p>"AI Features" means any Berly functionality that uses machine learning, large language models, or other automated content generation or analysis to produce Output.</p>
+      <p>"You" means the individual accepting this Agreement and, if applicable, the business or organization you represent. "Licensor" means the seller of Berly.</p>
+      <h2>2. BUSINESS USE ONLY; NOT AVAILABLE TO QUEBEC RESIDENTS</h2>
+      <p>Berly is sold only for business and professional use. You confirm that you buy and use Berly for a business or in your professional activity, not for personal, family, or household purposes.</p>
+      <p>Berly is not offered or sold to residents of Quebec, Canada. You confirm that you are not a resident of Quebec and are not buying Berly for a business located in Quebec. If you cannot confirm both statements in this section, do not buy or use Berly.</p>
+      <p>This Agreement applies to all users regardless of their location or the jurisdiction in which they purchase or use Berly. Nothing in this Agreement limits any right that the law does not allow to be waived.</p>
+      <h2>3. LICENSE GRANT</h2>
+      <p>Subject to your ongoing compliance with this Agreement, Licensor grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to install and use Berly on one computer that you own or control at a time, for your business purposes, including preparing documentation for your clients. To move the license to another computer, deactivate it in Berly first. A license can be moved up to 3 times; after that, email support@berly.app.</p>
+      <p>All rights not expressly granted are reserved by Licensor.</p>
+      <h2>4. REFUNDS, LICENSE CANCELLING, AND ONLINE CHECKS</h2>
+      <p>If Berly does not make your documentation work clearer, email support@berly.app within 14 days of purchase for a refund. A fully refunded license is cancelled, and Berly locks at its next online license check.</p>
+      <p>Licensor may also cancel a license that is used in breach of this Agreement.</p>
+      <p>Berly needs internet to activate. It checks its license online when it opens and about once an hour while open. If it cannot confirm the license online for more than 30 days, it locks until it can, and it shows a warning when opened during the last 7 days. It may also ask you to connect if the computer's clock is set back or its license check file is missing. Being locked for lack of a check does not cancel your license, and your records stay on your computer.</p>
+      <h2>5. LICENSE RESTRICTIONS</h2>
+      <p>You agree that you will not, and will not allow any third party to:</p>
+      <ul>
+        <li>Copy, reproduce, distribute, sell, resell, rent, lease, lend, transfer, or sublicense Berly except as expressly permitted by Licensor in writing.</li>
+        <li>Reverse engineer, decompile, disassemble, or attempt to derive source code from Berly, except to the extent permitted by applicable law.</li>
+        <li>Circumvent, disable, or interfere with security features, license keys, authentication, or usage limits.</li>
+        <li>Use Berly or Output to create or train a competing product or service, except where prohibited by applicable law.</li>
+        <li>Use Berly in a way that violates any applicable law or regulation.</li>
+      </ul>
+      <h2>6. AI TRANSPARENCY NOTICE</h2>
+      <p>Berly includes AI Features. Some Output may be automatically generated by AI. AI-generated content can be inaccurate, incomplete, misleading, or outdated. You must review and validate all Output before using it for any purpose.</p>
+      <h2>7. YOUR API KEY AND PROVIDER ACCOUNT</h2>
+      <p>Your API key is yours. Your provider bills you directly for its use. Berly is not responsible for your key, its charges or your provider account.</p>
+      <p>AI Features need an API key from your own provider. Your provider's terms apply to its use. You are responsible for keeping your key and computer secure, for all use and charges on your key, and for setting spending limits.</p>
+      <p>Berly stores the key on your computer, encrypted by your operating system, and sends it only to your provider. No protection is perfect. When you use AI Features, the content you choose is sent to your provider.</p>
+      <p>Deactivating the license deletes the saved key from that computer. A refunded or cancelled license does not delete it, and neither does uninstalling Berly. Remove the key first, in Berly's Settings or, if Berly is locked, with "Remove saved key" on the lock screen. If your key may be exposed, delete it in your provider account: removing it from Berly does not delete it there.</p>
+      <p>To the maximum extent permitted by applicable law, Licensor is not liable for provider charges, for loss or misuse of your key, or for your provider's service, errors, or handling of data.</p>
+      <h2>8. REGULATORY GUIDANCE AND CITATIONS: INDEPENDENT VERIFICATION REQUIRED</h2>
+      <p>Berly may reference statutes, regulations, guidance, standards, and other legal materials, and may include citations.</p>
+      <p>You understand and agree that:</p>
+      <ul>
+        <li>Regulatory materials change frequently and vary by jurisdiction and context.</li>
+        <li>Berly's citations and summaries may be outdated, incomplete, or incorrect.</li>
+        <li>You must independently verify all regulatory requirements, citations, and legal conclusions using official, up-to-date sources and qualified professionals.</li>
+        <li>You assume all responsibility for determining whether any Output is correct, complete, and suitable for your use case.</li>
+      </ul>
+      <h2>9. NOT A LAW FIRM; NOT LEGAL ADVICE; NO ATTORNEY-CLIENT RELATIONSHIP</h2>
+      <p>Licensor is not a law firm. Berly and all Output are provided for general informational and documentation assistance purposes only.</p>
+      <p>Berly and Output do not constitute legal advice, and following anything in them is your own decision. Berly does not create an attorney-client relationship, fiduciary relationship, or duty of care of a lawyer toward you.</p>
+      <p>Communications between you and Licensor (including support emails) are not protected by attorney-client privilege or work-product doctrine.</p>
+      <p>If you need legal advice, consult a licensed attorney in the relevant jurisdiction(s).</p>
+      <h2>10. YOUR RESPONSIBILITY FOR COMPLIANCE OUTCOMES</h2>
+      <p>You are solely responsible for:</p>
+      <ul>
+        <li>Your organization's compliance program and all compliance decisions;</li>
+        <li>Any use of Output in audits, filings, procurement, incident response, or representations to regulators, customers, or third parties; and</li>
+        <li>All legal and regulatory consequences of your use of Berly and Output.</li>
+      </ul>
+      <p>You agree that you will not represent that using Berly or Berly Output is a guarantee of compliance with any law, including the EU AI Act or any U.S. state AI law.</p>
+      <h2>11. DISCLAIMER OF WARRANTIES</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BERLY AND ALL OUTPUT ARE PROVIDED "AS IS" AND "WITH ALL FAULTS." LICENSOR DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, COMPLETENESS, OR THAT BERLY WILL MEET YOUR REQUIREMENTS.</p>
+      <p>LICENSOR DOES NOT WARRANT THAT BERLY OR OUTPUT WILL ACHIEVE OR ENSURE COMPLIANCE WITH ANY LAW OR REGULATION, THAT ANY CITATION OR REGULATORY SUMMARY IS CURRENT OR ERROR-FREE, OR THAT BERLY WILL OPERATE UNINTERRUPTED OR WITHOUT ERRORS.</p>
+      <h2>12. LIMITATION OF LIABILITY</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW:</p>
+      <p>LICENSOR WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS, GOODWILL, DATA, OR USE, EVEN IF ADVISED OF THE POSSIBILITY.</p>
+      <p>LICENSOR WILL NOT BE LIABLE FOR ANY FINES, PENALTIES, SANCTIONS, ENFORCEMENT ACTIONS, INVESTIGATIONS, AUDIT FINDINGS, CONTRACT TERMINATIONS, PROCUREMENT FAILURES, OR OTHER REGULATORY OR BUSINESS CONSEQUENCES ARISING FROM YOUR USE OF BERLY OR RELIANCE ON OUTPUT.</p>
+      <p>LICENSOR'S TOTAL AGGREGATE LIABILITY WILL NOT EXCEED THE AMOUNT YOU PAID TO LICENSOR FOR BERLY IN THE TWELVE MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM (OR USD $100 IF NO FEES WERE PAID).</p>
+      <p>Nothing in this Agreement excludes liability that cannot be excluded under applicable law (including liability for fraud or intentional misconduct, or non-waivable consumer rights where applicable).</p>
+      <h2>13. INDEMNIFICATION</h2>
+      <p>To the maximum extent permitted by applicable law, you will defend, indemnify, and hold harmless Licensor and Licensor's officers, contractors, agents, and representatives from and against any claims, losses, liabilities, damages, penalties, costs, and expenses (including reasonable attorneys' fees) arising out of or related to:</p>
+      <ul>
+        <li>Your access to or use of Berly or Output;</li>
+        <li>Your reliance on Output, including any compliance decisions, filings, or representations you make;</li>
+        <li>Your violation of this Agreement or applicable law; or</li>
+        <li>Any third-party claim relating to materials you input into Berly or documentation you generate or publish.</li>
+      </ul>
+      <h2>14. GOVERNING LAW; VENUE</h2>
+      <p>This Agreement is governed by the laws of Canada and the laws of the Canadian province or territory in which Licensor's principal place of business is located as of the date the claim first arose, excluding conflict-of-laws rules that would require applying another jurisdiction's laws.</p>
+      <p>You agree to the exclusive jurisdiction of the courts located in that province or territory for any dispute arising out of or relating to Berly or this Agreement, except where prohibited by applicable law.</p>
+      <h2>15. ENTIRE AGREEMENT; SEVERABILITY; ASSIGNMENT</h2>
+      <p>This Agreement, with the refund and license terms on berly.app and in your license email, is the entire agreement between you and Licensor regarding Berly. If any provision is held unenforceable, it will be modified to the minimum extent necessary to make it enforceable, and the rest remains in effect. You may not assign this Agreement without Licensor's prior written consent.</p>
+      <h2>16. CONTACT</h2>
+      <p>For questions about this Agreement, email support@berly.app.</p>
+      <!-- terms:end -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Berly</div>
+      <div class="footer__right">
+        <a href="/ai-compliance-documentation" class="footer__email">AI System Records</a>
+        <a href="/about" class="footer__email">About</a>
+        <a href="/classifier" class="footer__email">Free Classifier</a>
+        <a href="/deadlines" class="footer__email">Deadlines</a>
+        <a href="/crosswalk" class="footer__email">Crosswalk</a>
+        <a href="/feedback" class="footer__email">Feedback</a>
+        <a href="/privacy" class="footer__email">Privacy</a>
+        <a href="/terms" class="footer__email">Terms</a>
+        <a href="mailto:support@berly.app" class="footer__email">support@berly.app</a>
+        <span class="footer__disclaimer">Berly is a documentation helper, not a law firm or an official source. It does not give legal advice or guarantee compliance. Confirm requirements against the official law and with a qualified lawyer.</span>
+      </div>
+    </div>
+  </footer>
+
+  </body>
+</html>
